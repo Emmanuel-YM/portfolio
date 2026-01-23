@@ -19,6 +19,7 @@ export function About() {
       id="about"
       title="About"
       background="subtle"
+      accentColor="red"
     >
       {/* Main content - single column for better alignment */}
       <Box sx={{ maxWidth: 720 }}>
@@ -106,7 +107,7 @@ export function About() {
                     alignItems: 'center',
                     '&::before': {
                       content: '"▹"',
-                      color: 'primary.main',
+                      color: '#CE1126',
                       mr: 1.5,
                       fontSize: '0.875rem',
                     },
@@ -143,7 +144,7 @@ export function About() {
                   variant="h4"
                   sx={{
                     fontWeight: 700,
-                    color: 'primary.main',
+                    color: '#CE1126',
                   }}
                 >
                   {stat.value}

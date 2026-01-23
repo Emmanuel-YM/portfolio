@@ -3,6 +3,14 @@ import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { ReactNode } from 'react';
 
+// Ghana flag colors
+const ghanaColors = {
+  red: '#CE1126',
+  gold: '#FCD116',
+  green: '#006B3F',
+  black: '#1A1A1A',
+};
+
 interface SectionProps {
   id: string;
   title?: string;
@@ -12,6 +20,7 @@ interface SectionProps {
   maxWidth?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   sx?: SxProps<Theme>;
   titleAlign?: 'left' | 'center';
+  accentColor?: 'red' | 'gold' | 'green';
 }
 
 const sectionVariants = {
@@ -35,7 +44,9 @@ export function Section({
   maxWidth = 'lg',
   sx,
   titleAlign = 'left',
+  accentColor = 'gold',
 }: SectionProps) {
+  const getAccentColor = () => ghanaColors[accentColor];
   const [ref, inView] = useInView({
     triggerOnce: true,
     threshold: 0.1,
@@ -96,7 +107,7 @@ export function Section({
                       left: 0,
                       width: 60,
                       height: 4,
-                      bgcolor: 'primary.main',
+                      bgcolor: getAccentColor(),
                       borderRadius: 2,
                     } : undefined,
                   }}

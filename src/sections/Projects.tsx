@@ -11,13 +11,14 @@ export function Projects() {
       title="Projects & Research"
       subtitle="From fintech platforms to IoT systems and applied AI research"
       background="subtle"
+      accentColor="green"
     >
       {/* Featured Work - Simple list format */}
       <Box sx={{ mb: 6 }}>
         <Typography
           variant="overline"
           sx={{
-            color: 'primary.main',
+            color: '#006B3F',
             fontWeight: 600,
             display: 'block',
             mb: 3,
@@ -49,7 +50,7 @@ export function Projects() {
                   sx={{
                     fontWeight: 600,
                     mb: 1,
-                    '&:hover': { color: 'primary.main' },
+                    '&:hover': { color: '#006B3F' },
                     transition: 'color 0.2s',
                   }}
                 >
@@ -84,7 +85,7 @@ export function Projects() {
                     <Typography
                       key={tag}
                       variant="caption"
-                      sx={{ color: 'primary.main', fontWeight: 500 }}
+                      sx={{ color: '#006B3F', fontWeight: 500 }}
                     >
                       {tag}
                     </Typography>
@@ -130,7 +131,7 @@ export function Projects() {
                     component="h3"
                     sx={{
                       fontWeight: 600,
-                      '&:hover': { color: 'primary.main' },
+                      '&:hover': { color: '#006B3F' },
                       transition: 'color 0.2s',
                     }}
                   >

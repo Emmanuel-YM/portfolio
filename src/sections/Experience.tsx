@@ -8,6 +8,7 @@ export function Experience() {
       id="experience"
       title="Experience"
       subtitle="Building products and leading teams across fintech, education, and social impact"
+      accentColor="gold"
     >
       <Box sx={{ maxWidth: 900 }}>
         {profile.experience.map((exp, index) => (

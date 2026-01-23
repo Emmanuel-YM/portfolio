@@ -14,8 +14,25 @@ export function Footer() {
         bgcolor: 'background.dark',
         color: 'common.white',
         py: 6,
+        position: 'relative',
+        overflow: 'hidden',
       }}
     >
+      {/* Ghana flag stripe at top */}
+      <Box
+        sx={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 4,
+          display: 'flex',
+        }}
+      >
+        <Box sx={{ flex: 1, bgcolor: '#CE1126' }} />
+        <Box sx={{ flex: 1, bgcolor: '#FCD116' }} />
+        <Box sx={{ flex: 1, bgcolor: '#006B3F' }} />
+      </Box>
       <Container maxWidth="lg">
         <Stack
           direction={{ xs: 'column', md: 'row' }}
@@ -56,7 +73,7 @@ export function Footer() {
                 fontSize: '0.875rem',
                 transition: 'color 0.2s ease',
                 '&:hover': {
-                  color: 'primary.main',
+                  color: '#FCD116',
                 },
               },
             }}
@@ -77,8 +94,8 @@ export function Footer() {
               sx={{
                 color: 'grey.400',
                 '&:hover': {
-                  color: 'primary.main',
-                  bgcolor: 'rgba(212, 168, 67, 0.1)',
+                  color: '#FCD116',
+                  bgcolor: 'rgba(252, 209, 22, 0.1)',
                 },
               }}
             >
@@ -90,8 +107,8 @@ export function Footer() {
               sx={{
                 color: 'grey.400',
                 '&:hover': {
-                  color: 'primary.main',
-                  bgcolor: 'rgba(212, 168, 67, 0.1)',
+                  color: '#FCD116',
+                  bgcolor: 'rgba(252, 209, 22, 0.1)',
                 },
               }}
             >
@@ -105,8 +122,8 @@ export function Footer() {
               sx={{
                 color: 'grey.400',
                 '&:hover': {
-                  color: 'primary.main',
-                  bgcolor: 'rgba(212, 168, 67, 0.1)',
+                  color: '#FCD116',
+                  bgcolor: 'rgba(252, 209, 22, 0.1)',
                 },
               }}
             >

@@ -82,6 +82,7 @@ export function Contact() {
       id="contact"
       title="Get in Touch"
       subtitle="Have a project in mind or want to collaborate? I'd love to hear from you."
+      accentColor="green"
     >
       <Grid container spacing={6}>
         {/* Contact info */}
@@ -111,7 +112,7 @@ export function Contact() {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: 'primary.main',
+                      color: '#006B3F',
                       flexShrink: 0,
                     }}
                   >
@@ -130,7 +131,7 @@ export function Contact() {
                           color: 'text.primary',
                           fontWeight: 500,
                           '&:hover': {
-                            color: 'primary.main',
+                            color: '#006B3F',
                           },
                         }}
                       >
@@ -160,7 +161,7 @@ export function Contact() {
                   sx={{
                     bgcolor: 'grey.100',
                     '&:hover': {
-                      bgcolor: 'primary.main',
+                      bgcolor: '#006B3F',
                       color: 'primary.contrastText',
                     },
                   }}
@@ -173,7 +174,7 @@ export function Contact() {
                   sx={{
                     bgcolor: 'grey.100',
                     '&:hover': {
-                      bgcolor: 'primary.main',
+                      bgcolor: '#006B3F',
                       color: 'primary.contrastText',
                     },
                   }}
@@ -188,7 +189,7 @@ export function Contact() {
                   sx={{
                     bgcolor: 'grey.100',
                     '&:hover': {
-                      bgcolor: 'primary.main',
+                      bgcolor: '#006B3F',
                       color: 'primary.contrastText',
                     },
                   }}

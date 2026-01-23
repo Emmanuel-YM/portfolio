@@ -12,6 +12,7 @@ export function Education() {
       title="Education"
       subtitle="Foundation in electrical engineering and computer science"
       background="subtle"
+      accentColor="gold"
     >
       <Grid container spacing={4}>
         {profile.education.map((edu, index) => (
@@ -34,7 +35,7 @@ export function Education() {
                   overflow: 'hidden',
                   transition: 'all 0.3s ease',
                   '&:hover': {
-                    borderColor: 'primary.main',
+                    borderColor: '#FCD116',
                     transform: 'translateY(-4px)',
                     boxShadow: '0 8px 24px rgba(0, 0, 0, 0.06)',
                   },
@@ -48,7 +49,7 @@ export function Education() {
                     left: 0,
                     right: 0,
                     height: 4,
-                    bgcolor: 'primary.main',
+                    bgcolor: '#FCD116',
                   }}
                 />
 
@@ -65,7 +66,7 @@ export function Education() {
                     mb: 3,
                   }}
                 >
-                  <SchoolIcon sx={{ fontSize: 28, color: 'primary.main' }} />
+                  <SchoolIcon sx={{ fontSize: 28, color: '#FCD116' }} />
                 </Box>
 
                 {/* School name */}
@@ -87,7 +88,7 @@ export function Education() {
                     label={edu.dates}
                     size="small"
                     sx={{
-                      bgcolor: 'primary.main',
+                      bgcolor: '#FCD116',
                       color: 'primary.contrastText',
                       fontWeight: 500,
                     }}
@@ -128,7 +129,7 @@ export function Education() {
                             width: 6,
                             height: 6,
                             borderRadius: '50%',
-                            bgcolor: 'primary.main',
+                            bgcolor: '#FCD116',
                           }}
                         />
                         {detail}

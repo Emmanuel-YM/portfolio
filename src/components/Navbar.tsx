@@ -88,7 +88,7 @@ export function Navbar() {
               height: { xs: 64, md: 72 },
             }}
           >
-            {/* Logo */}
+            {/* Logo with Ghana flag colors */}
             <Box
               component="a"
               href="#"
@@ -97,18 +97,32 @@ export function Navbar() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               sx={{
-                fontWeight: 700,
-                fontSize: { xs: '1.1rem', md: '1.25rem' },
-                color: trigger ? 'text.primary' : 'text.primary',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 1.5,
                 textDecoration: 'none',
-                letterSpacing: '-0.02em',
                 cursor: 'pointer',
-                '&:hover': {
-                  color: 'primary.main',
-                },
               }}
             >
-              E<span style={{ color: theme.palette.primary.main }}>.</span>Annor
+              {/* Mini Ghana flag */}
+              <Stack direction="row" sx={{ width: 24, height: 16, borderRadius: 0.5, overflow: 'hidden' }}>
+                <Box sx={{ flex: 1, bgcolor: '#CE1126' }} />
+                <Box sx={{ flex: 1, bgcolor: '#FCD116' }} />
+                <Box sx={{ flex: 1, bgcolor: '#006B3F' }} />
+              </Stack>
+              <Box
+                sx={{
+                  fontWeight: 700,
+                  fontSize: { xs: '1.1rem', md: '1.25rem' },
+                  color: 'text.primary',
+                  letterSpacing: '-0.02em',
+                  '&:hover': {
+                    color: '#FCD116',
+                  },
+                }}
+              >
+                E<span style={{ color: '#FCD116' }}>.</span>Annor
+              </Box>
             </Box>
 
             {/* Desktop Navigation */}
