@@ -8,6 +8,8 @@ const COLORS = {
   gold: '#FCD116',
   green: '#006B3F',
   black: '#1A1A1A',
+  lakeBlue: '#4A90D9',
+  lakeBorder: '#2E6BA6',
 };
 
 // Map Ghana regions to portfolio sections
@@ -173,6 +175,70 @@ export function GhanaMap({ onRegionClick }: GhanaMapProps) {
               }
             });
 
+            // Load and add Lake Volta from separate SVG file (extracted from Ghana.svg)
+            try {
+              const lakeResponse = await fetch('/lake-volta.svg');
+              const lakeSvgText = await lakeResponse.text();
+              const lakeParser = new DOMParser();
+              const lakeDoc = lakeParser.parseFromString(lakeSvgText, 'image/svg+xml');
+              const lakeGroup = lakeDoc.querySelector('#lake-volta');
+
+              if (lakeGroup) {
+                // Clone the lake group and add it to our map
+                const importedLake = document.importNode(lakeGroup, true);
+                (importedLake as SVGGElement).style.pointerEvents = 'none';
+
+                // Style all paths in the lake group
+                const lakePaths = importedLake.querySelectorAll('path');
+                lakePaths.forEach((path) => {
+                  path.setAttribute('fill', COLORS.lakeBlue);
+                  path.setAttribute('stroke', COLORS.lakeBorder);
+                  path.setAttribute('stroke-width', '1');
+                  path.setAttribute('opacity', '0.85');
+                });
+
+                svgElement.appendChild(importedLake);
+              }
+            } catch (lakeError) {
+              console.warn('Could not load Lake Volta SVG:', lakeError);
+            }
+
+            // Add Black Star of Ghana - positioned in the Northern/red region
+            // The viewBox is 0 0 800 1160
+            const starGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            starGroup.setAttribute('id', 'black-star');
+            starGroup.style.pointerEvents = 'none';
+
+            // Create a 5-pointed star - positioned in the upper portion (Northern region)
+            const starSize = 45;
+            const starCenterX = 400;
+            const starCenterY = 350; // Moved UP into the red/Northern region
+            const starPoints = [];
+
+            for (let i = 0; i < 5; i++) {
+              // Outer point
+              const outerAngle = (i * 72 - 90) * (Math.PI / 180);
+              const outerX = starCenterX + starSize * Math.cos(outerAngle);
+              const outerY = starCenterY + starSize * Math.sin(outerAngle);
+              starPoints.push(`${outerX},${outerY}`);
+
+              // Inner point
+              const innerAngle = ((i * 72) + 36 - 90) * (Math.PI / 180);
+              const innerX = starCenterX + (starSize * 0.38) * Math.cos(innerAngle);
+              const innerY = starCenterY + (starSize * 0.38) * Math.sin(innerAngle);
+              starPoints.push(`${innerX},${innerY}`);
+            }
+
+            const star = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+            star.setAttribute('points', starPoints.join(' '));
+            star.setAttribute('fill', COLORS.black);
+            star.setAttribute('stroke', COLORS.black);
+            star.setAttribute('stroke-width', '1');
+            star.style.filter = 'drop-shadow(0 3px 6px rgba(0,0,0,0.5))';
+
+            starGroup.appendChild(star);
+            svgElement.appendChild(starGroup);
+
             // Clear and append
             const mapContainer = containerRef.current.querySelector('.map-container');
             if (mapContainer) {
@@ -336,6 +402,11 @@ export function MapLegend() {
     { label: 'Contact', color: COLORS.green, sectionId: 'contact' },
   ];
 
+  const mapFeatures = [
+    { label: 'Lake Volta', color: COLORS.lakeBlue },
+    { label: 'Black Star', color: COLORS.black },
+  ];
+
   return (
     <Box sx={{ mt: 10 }}>
       {/* Ghana Flag */}
@@ -391,6 +462,46 @@ export function MapLegend() {
           Proudly Ghanaian
         </Typography>
       </Box>
+
+      {/* Map features legend */}
+      <Stack
+        direction="row"
+        spacing={2}
+        justifyContent="center"
+        sx={{ mb: 2 }}
+      >
+        {mapFeatures.map((feature) => (
+          <Box
+            key={feature.label}
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 0.75,
+            }}
+          >
+            <Box
+              sx={{
+                width: 12,
+                height: 12,
+                borderRadius: feature.label === 'Black Star' ? '0' : '50%',
+                bgcolor: feature.color,
+                clipPath: feature.label === 'Black Star'
+                  ? 'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)'
+                  : 'none',
+              }}
+            />
+            <Typography
+              variant="caption"
+              sx={{
+                color: 'text.hint',
+                fontSize: '0.65rem',
+              }}
+            >
+              {feature.label}
+            </Typography>
+          </Box>
+        ))}
+      </Stack>
 
       <Typography
         variant="overline"
