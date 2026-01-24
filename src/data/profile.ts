@@ -221,10 +221,10 @@ export const profile: Profile = {
     }
   ],
   skills: {
-    core: ["React", "TypeScript", "JavaScript", "Node.js", "Express", "Python", "FastAPI"],
-    realtime_iot: ["WebSockets", "MQTT", "Raspberry Pi", "Embedded Systems"],
-    quality: ["Cypress", "Jest", "Testing Strategies", "Secure-by-design thinking"],
-    other: ["Java", "C/C++", "Drupal", "Wireshark"]
+    core: ["React", "TypeScript", "JavaScript", "Node.js", "Express", "Python", "FastAPI", "Redux", "REST APIs", "MongoDB", "PostgreSQL", "Offline-first/PWA", "Microservices"],
+    realtime_iot: ["WebSockets", "MQTT", "Raspberry Pi", "Embedded Systems", "Arduino", "Sensor Integration", "Edge Computing", "Data Pipelines"],
+    quality: ["Cypress", "Jest", "Testing Strategies", "Secure-by-design thinking", "CI/CD", "GitHub Actions", "Agile/Scrum", "Code Review", "Documentation"],
+    other: ["Java", "C/C++", "Drupal", "Git", "Docker", "Linux", "ArcGIS", "Servant Leadership", "Team Collaboration", "Cross-functional Communication"]
   }
 };
 
