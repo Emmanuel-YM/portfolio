@@ -1,24 +1,32 @@
-import { Box, Container, Typography, Stack, Link, useTheme, useMediaQuery } from '@mui/material';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { Box, Container, Typography, Stack, Link, useTheme, useMediaQuery, Button, Modal, IconButton, CircularProgress } from '@mui/material';
+import { motion, AnimatePresence } from 'framer-motion';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import EmailIcon from '@mui/icons-material/Email';
 import GitHubIcon from '@mui/icons-material/GitHub';
+import PlayArrowIcon from '@mui/icons-material/PlayArrow';
+import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
+import CloseIcon from '@mui/icons-material/Close';
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { profile } from '../data/profile';
 import { GhanaMap, MapLegend } from '../components';
+
+// Google Drive file IDs extracted from URLs
+const VIDEO_ID = '1s7-6Mqedo3rXyauFVzfuRYq1A6owtTZw';
+const CV_ID = '1dI1eNxe2lx06e8a1blNcVVzMbEvQF2Hf';
 
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.12,
+      staggerChildren: 0.08,
       delayChildren: 0.1,
     },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 12 },
   visible: {
     opacity: 1,
     y: 0,
@@ -32,6 +40,20 @@ const itemVariants = {
 export function Hero() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const [videoOpen, setVideoOpen] = useState(false);
+  const [cvOpen, setCvOpen] = useState(false);
+  const [videoLoading, setVideoLoading] = useState(true);
+  const [cvLoading, setCvLoading] = useState(true);
+
+  const handleVideoOpen = () => {
+    setVideoLoading(true);
+    setVideoOpen(true);
+  };
+
+  const handleCvOpen = () => {
+    setCvLoading(true);
+    setCvOpen(true);
+  };
 
   return (
     <Box
@@ -40,30 +62,16 @@ export function Hero() {
         minHeight: '100vh',
         display: 'flex',
         alignItems: 'center',
-        py: { xs: 6, md: 8 },
+        py: { xs: 8, md: 10 },
         position: 'relative',
-        overflow: 'hidden',
       }}
     >
-      {/* Background gradient inspired by Ghana flag */}
-      <Box
-        sx={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: 'linear-gradient(180deg, rgba(206,17,38,0.03) 0%, rgba(252,209,22,0.03) 50%, rgba(0,107,63,0.03) 100%)',
-          pointerEvents: 'none',
-        }}
-      />
-
       <Container maxWidth="xl">
         <Box
           sx={{
             display: 'grid',
             gridTemplateColumns: { xs: '1fr', lg: '1fr 1fr' },
-            gap: { xs: 6, md: 8 },
+            gap: { xs: 6, md: 10 },
             alignItems: 'center',
           }}
         >
@@ -73,29 +81,28 @@ export function Hero() {
             initial="hidden"
             animate="visible"
           >
-            {/* Ghana flag accent */}
+            {/* Status indicator */}
             <motion.div variants={itemVariants}>
-              <Stack direction="row" spacing={0.5} sx={{ mb: 3 }}>
-                <Box sx={{ width: 40, height: 4, bgcolor: '#CE1126', borderRadius: 1 }} />
-                <Box sx={{ width: 40, height: 4, bgcolor: '#FCD116', borderRadius: 1 }} />
-                <Box sx={{ width: 40, height: 4, bgcolor: '#006B3F', borderRadius: 1 }} />
+              <Stack direction="row" alignItems="center" spacing={1.5} sx={{ mb: 4 }}>
+                <Box
+                  sx={{
+                    width: 8,
+                    height: 8,
+                    borderRadius: '50%',
+                    bgcolor: '#22C55E',
+                    boxShadow: '0 0 0 3px rgba(34, 197, 94, 0.2)',
+                  }}
+                />
+                <Typography
+                  sx={{
+                    fontSize: '0.875rem',
+                    color: 'text.secondary',
+                    fontWeight: 500,
+                  }}
+                >
+                  Available for opportunities
+                </Typography>
               </Stack>
-            </motion.div>
-
-            {/* Greeting */}
-            <motion.div variants={itemVariants}>
-              <Typography
-                variant="overline"
-                sx={{
-                  color: 'text.secondary',
-                  fontWeight: 500,
-                  letterSpacing: 2,
-                  mb: 1,
-                  display: 'block',
-                }}
-              >
-                Ghanaian Software Engineer
-              </Typography>
             </motion.div>
 
             {/* Name */}
@@ -104,27 +111,26 @@ export function Hero() {
                 variant="h1"
                 component="h1"
                 sx={{
-                  mb: 1,
                   fontWeight: 700,
-                  fontSize: { xs: '2.5rem', sm: '3rem', md: '3.5rem' },
+                  fontSize: { xs: '2.5rem', sm: '3.25rem', md: '3.75rem', lg: '4.25rem' },
                   lineHeight: 1.1,
+                  letterSpacing: '-0.03em',
+                  mb: 2,
                 }}
               >
-                {profile.name.split(' ').slice(0, -1).join(' ')}{' '}
-                <Box component="span" sx={{ color: '#FCD116' }}>
-                  {profile.name.split(' ').slice(-1)}
-                </Box>
+                {profile.name}
               </Typography>
             </motion.div>
 
             {/* Role */}
             <motion.div variants={itemVariants}>
               <Typography
-                variant="h5"
+                variant="h4"
                 component="h2"
                 sx={{
                   color: 'text.secondary',
                   fontWeight: 500,
+                  fontSize: { xs: '1.25rem', md: '1.5rem' },
                   mb: 3,
                 }}
               >
@@ -135,96 +141,161 @@ export function Hero() {
             {/* Summary */}
             <motion.div variants={itemVariants}>
               <Typography
-                variant="body1"
                 sx={{
                   color: 'text.secondary',
-                  maxWidth: 500,
+                  maxWidth: 480,
                   mb: 4,
-                  lineHeight: 1.8,
+                  lineHeight: 1.7,
                   fontSize: '1.05rem',
                 }}
               >
-                Building fintech platforms, IoT systems, and teaching the next generation
-                of engineers. Explore my journey through the regions of Ghana below.
+                Building fintech platforms and IoT systems while teaching the next generation of engineers. Based in {profile.location}.
               </Typography>
             </motion.div>
 
-            {/* Social links & Location */}
+            {/* Quick Links - Video, CV, Contact */}
             <motion.div variants={itemVariants}>
               <Stack
-                direction="row"
-                spacing={2}
-                alignItems="center"
-                sx={{ mb: 2 }}
+                direction={{ xs: 'column', sm: 'row' }}
+                spacing={1.5}
+                sx={{ mb: 4 }}
               >
-                <Link
-                  href={profile.contact.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn Profile"
+                {/* Watch Intro Video */}
+                <Button
+                  variant="contained"
+                  startIcon={<PlayArrowIcon />}
+                  onClick={handleVideoOpen}
                   sx={{
-                    color: 'text.secondary',
-                    '&:hover': { color: '#FCD116' },
-                    transition: 'color 0.2s ease',
+                    bgcolor: 'text.primary',
+                    color: 'background.paper',
+                    fontWeight: 600,
+                    px: 3,
+                    py: 1.25,
+                    borderRadius: 2,
+                    textTransform: 'none',
+                    fontSize: '0.9rem',
+                    '&:hover': {
+                      bgcolor: 'text.primary',
+                      opacity: 0.9,
+                    },
                   }}
                 >
-                  <LinkedInIcon sx={{ fontSize: '1.5rem' }} />
-                </Link>
-                <Link
-                  href={`mailto:${profile.contact.email}`}
-                  aria-label="Send Email"
+                  Watch Intro
+                </Button>
+
+                {/* View CV */}
+                <Button
+                  variant="outlined"
+                  startIcon={<DescriptionOutlinedIcon />}
+                  onClick={handleCvOpen}
                   sx={{
-                    color: 'text.secondary',
-                    '&:hover': { color: '#FCD116' },
-                    transition: 'color 0.2s ease',
+                    borderColor: 'divider',
+                    color: 'text.primary',
+                    fontWeight: 600,
+                    px: 3,
+                    py: 1.25,
+                    borderRadius: 2,
+                    textTransform: 'none',
+                    fontSize: '0.9rem',
+                    '&:hover': {
+                      borderColor: 'text.secondary',
+                      bgcolor: 'transparent',
+                    },
                   }}
                 >
-                  <EmailIcon sx={{ fontSize: '1.5rem' }} />
-                </Link>
-                <Link
-                  href="https://github.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub Profile"
+                  View CV
+                </Button>
+
+                {/* Contact */}
+                <Button
+                  variant="outlined"
+                  onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
                   sx={{
-                    color: 'text.secondary',
-                    '&:hover': { color: '#FCD116' },
-                    transition: 'color 0.2s ease',
+                    borderColor: 'divider',
+                    color: 'text.primary',
+                    fontWeight: 600,
+                    px: 3,
+                    py: 1.25,
+                    borderRadius: 2,
+                    textTransform: 'none',
+                    fontSize: '0.9rem',
+                    '&:hover': {
+                      borderColor: 'text.secondary',
+                      bgcolor: 'transparent',
+                    },
                   }}
                 >
-                  <GitHubIcon sx={{ fontSize: '1.5rem' }} />
-                </Link>
-                <Box sx={{ width: 1, height: 20, bgcolor: 'divider', mx: 1 }} />
-                <Typography
-                  variant="caption"
-                  sx={{ color: 'text.hint' }}
-                >
-                  {profile.location}
-                </Typography>
+                  Get in Touch
+                </Button>
               </Stack>
             </motion.div>
 
-            {/* Instruction for map */}
+            {/* Social links */}
+            <motion.div variants={itemVariants}>
+              <Stack direction="row" spacing={1} alignItems="center">
+                <Typography
+                  sx={{
+                    fontSize: '0.8rem',
+                    color: 'text.disabled',
+                    mr: 1,
+                  }}
+                >
+                  Connect
+                </Typography>
+                {[
+                  { icon: <LinkedInIcon sx={{ fontSize: '1.2rem' }} />, href: profile.contact.linkedin, label: 'LinkedIn' },
+                  { icon: <GitHubIcon sx={{ fontSize: '1.2rem' }} />, href: 'https://github.com', label: 'GitHub' },
+                ].map((social) => (
+                  <Link
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      width: 36,
+                      height: 36,
+                      borderRadius: 1.5,
+                      border: '1px solid',
+                      borderColor: 'divider',
+                      color: 'text.secondary',
+                      transition: 'all 0.15s ease',
+                      '&:hover': {
+                        color: 'text.primary',
+                        borderColor: 'text.secondary',
+                        transform: 'translateY(-2px)',
+                      },
+                    }}
+                  >
+                    {social.icon}
+                  </Link>
+                ))}
+              </Stack>
+            </motion.div>
+
+            {/* Mobile map hint */}
             <motion.div variants={itemVariants}>
               <Typography
-                variant="body2"
                 sx={{
-                  color: 'text.hint',
-                  fontStyle: 'italic',
+                  color: 'text.disabled',
+                  fontSize: '0.875rem',
                   display: { xs: 'block', lg: 'none' },
-                  mt: 2,
+                  mt: 4,
                 }}
               >
-                Scroll down to explore the map
+                ↓ Explore the interactive map below
               </Typography>
             </motion.div>
           </motion.div>
 
           {/* Right side - Ghana Map */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.4, duration: 0.6, ease: 'easeOut' }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.6, ease: 'easeOut' }}
           >
             <Box
               sx={{
@@ -232,21 +303,6 @@ export function Hero() {
                 position: 'relative',
               }}
             >
-              {/* Map title */}
-              <Typography
-                variant="overline"
-                sx={{
-                  color: 'text.hint',
-                  fontWeight: 600,
-                  letterSpacing: 2,
-                  textAlign: 'center',
-                  display: 'block',
-                  mb: 2,
-                }}
-              >
-                Click a region to navigate
-              </Typography>
-
               <GhanaMap />
               <MapLegend />
             </Box>
@@ -261,23 +317,10 @@ export function Hero() {
           }}
         >
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.5 }}
+            transition={{ delay: 0.5, duration: 0.5 }}
           >
-            <Typography
-              variant="overline"
-              sx={{
-                color: 'text.hint',
-                fontWeight: 600,
-                letterSpacing: 2,
-                textAlign: 'center',
-                display: 'block',
-                mb: 2,
-              }}
-            >
-              Explore My Journey
-            </Typography>
             <GhanaMap />
             <MapLegend />
           </motion.div>
@@ -289,34 +332,321 @@ export function Hero() {
         <Box
           component={motion.div}
           initial={{ opacity: 0 }}
-          animate={{ opacity: 0.6 }}
-          transition={{ delay: 1.5, duration: 0.5 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.2, duration: 0.4 }}
           sx={{
             position: 'absolute',
-            bottom: 30,
+            bottom: 32,
             left: '50%',
             transform: 'translateX(-50%)',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: 1,
           }}
         >
-          <Typography variant="caption" sx={{ color: 'text.hint', letterSpacing: 1 }}>
-            SCROLL
-          </Typography>
           <Box
             component={motion.div}
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
             sx={{
-              width: 1,
-              height: 30,
-              bgcolor: 'grey.400',
+              width: 24,
+              height: 40,
+              borderRadius: 12,
+              border: '2px solid',
+              borderColor: 'divider',
+              display: 'flex',
+              justifyContent: 'center',
+              pt: 1,
             }}
-          />
+          >
+            <Box
+              sx={{
+                width: 3,
+                height: 8,
+                borderRadius: 2,
+                bgcolor: 'text.disabled',
+              }}
+            />
+          </Box>
         </Box>
       )}
+
+      {/* Video Modal */}
+      <Modal
+        open={videoOpen}
+        onClose={() => setVideoOpen(false)}
+        closeAfterTransition
+      >
+        <AnimatePresence>
+          {videoOpen && (
+            <Box
+              component={motion.div}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              sx={{
+                position: 'absolute',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+                width: { xs: '95%', sm: '90%', md: '80%' },
+                maxWidth: 900,
+                bgcolor: 'background.paper',
+                borderRadius: 3,
+                boxShadow: 24,
+                overflow: 'hidden',
+              }}
+            >
+              {/* Header */}
+              <Box
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  px: 3,
+                  py: 2,
+                  borderBottom: '1px solid',
+                  borderColor: 'divider',
+                }}
+              >
+                <Typography sx={{ fontWeight: 600 }}>Introduction Video</Typography>
+                <Stack direction="row" spacing={1}>
+                  <IconButton
+                    size="small"
+                    href={`https://drive.google.com/file/d/${VIDEO_ID}/view`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    sx={{ color: 'text.secondary' }}
+                  >
+                    <OpenInNewIcon fontSize="small" />
+                  </IconButton>
+                  <IconButton
+                    size="small"
+                    onClick={() => setVideoOpen(false)}
+                    sx={{ color: 'text.secondary' }}
+                  >
+                    <CloseIcon fontSize="small" />
+                  </IconButton>
+                </Stack>
+              </Box>
+
+              {/* Video embed */}
+              <Box
+                sx={{
+                  position: 'relative',
+                  paddingTop: '56.25%', // 16:9 aspect ratio
+                  bgcolor: '#000',
+                }}
+              >
+                {/* Loading state */}
+                {videoLoading && (
+                  <Box
+                    sx={{
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      width: '100%',
+                      height: '100%',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      bgcolor: '#000',
+                      zIndex: 1,
+                    }}
+                  >
+                    <Box
+                      component={motion.div}
+                      animate={{
+                        scale: [1, 1.1, 1],
+                        opacity: [0.5, 1, 0.5],
+                      }}
+                      transition={{
+                        duration: 1.5,
+                        repeat: Infinity,
+                        ease: 'easeInOut',
+                      }}
+                      sx={{
+                        width: 60,
+                        height: 60,
+                        borderRadius: '50%',
+                        bgcolor: 'text.primary',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        mb: 2,
+                      }}
+                    >
+                      <PlayArrowIcon sx={{ fontSize: 32, color: 'background.paper' }} />
+                    </Box>
+                    <Typography
+                      component={motion.p}
+                      animate={{ opacity: [0.5, 1, 0.5] }}
+                      transition={{ duration: 1.5, repeat: Infinity }}
+                      sx={{ color: 'grey.400', fontSize: '0.875rem' }}
+                    >
+                      Loading video...
+                    </Typography>
+                  </Box>
+                )}
+                <iframe
+                  src={`https://drive.google.com/file/d/${VIDEO_ID}/preview`}
+                  style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    width: '100%',
+                    height: '100%',
+                    border: 'none',
+                    opacity: videoLoading ? 0 : 1,
+                    transition: 'opacity 0.3s ease',
+                  }}
+                  allow="autoplay; encrypted-media"
+                  allowFullScreen
+                  title="Introduction Video"
+                  onLoad={() => setVideoLoading(false)}
+                />
+              </Box>
+            </Box>
+          )}
+        </AnimatePresence>
+      </Modal>
+
+      {/* CV Modal */}
+      <Modal
+        open={cvOpen}
+        onClose={() => setCvOpen(false)}
+        closeAfterTransition
+      >
+        <AnimatePresence>
+          {cvOpen && (
+            <Box
+              component={motion.div}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              sx={{
+                position: 'absolute',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+                width: { xs: '95%', sm: '90%', md: '80%' },
+                maxWidth: 900,
+                height: { xs: '90vh', md: '85vh' },
+                bgcolor: 'background.paper',
+                borderRadius: 3,
+                boxShadow: 24,
+                overflow: 'hidden',
+                display: 'flex',
+                flexDirection: 'column',
+              }}
+            >
+              {/* Header */}
+              <Box
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  px: 3,
+                  py: 2,
+                  borderBottom: '1px solid',
+                  borderColor: 'divider',
+                  flexShrink: 0,
+                }}
+              >
+                <Typography sx={{ fontWeight: 600 }}>Curriculum Vitae</Typography>
+                <Stack direction="row" spacing={1}>
+                  <Button
+                    size="small"
+                    variant="outlined"
+                    href={`https://docs.google.com/document/d/${CV_ID}/export?format=pdf`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    sx={{
+                      textTransform: 'none',
+                      fontSize: '0.8rem',
+                      borderColor: 'divider',
+                      color: 'text.primary',
+                      '&:hover': {
+                        borderColor: 'text.secondary',
+                      },
+                    }}
+                  >
+                    Download PDF
+                  </Button>
+                  <IconButton
+                    size="small"
+                    href={`https://docs.google.com/document/d/${CV_ID}/view`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    sx={{ color: 'text.secondary' }}
+                  >
+                    <OpenInNewIcon fontSize="small" />
+                  </IconButton>
+                  <IconButton
+                    size="small"
+                    onClick={() => setCvOpen(false)}
+                    sx={{ color: 'text.secondary' }}
+                  >
+                    <CloseIcon fontSize="small" />
+                  </IconButton>
+                </Stack>
+              </Box>
+
+              {/* CV embed */}
+              <Box
+                sx={{
+                  flex: 1,
+                  overflow: 'hidden',
+                  position: 'relative',
+                }}
+              >
+                {/* Loading state */}
+                {cvLoading && (
+                  <Box
+                    sx={{
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      width: '100%',
+                      height: '100%',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      bgcolor: 'background.paper',
+                      zIndex: 1,
+                    }}
+                  >
+                    <CircularProgress
+                      size={48}
+                      thickness={3}
+                      sx={{ color: 'text.primary', mb: 2 }}
+                    />
+                    <Typography
+                      component={motion.p}
+                      animate={{ opacity: [0.5, 1, 0.5] }}
+                      transition={{ duration: 1.5, repeat: Infinity }}
+                      sx={{ color: 'text.secondary', fontSize: '0.875rem' }}
+                    >
+                      Loading document...
+                    </Typography>
+                  </Box>
+                )}
+                <iframe
+                  src={`https://docs.google.com/document/d/${CV_ID}/preview`}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    border: 'none',
+                    opacity: cvLoading ? 0 : 1,
+                    transition: 'opacity 0.3s ease',
+                  }}
+                  title="CV Preview"
+                  onLoad={() => setCvLoading(false)}
+                />
+              </Box>
+            </Box>
+          )}
+        </AnimatePresence>
+      </Modal>
     </Box>
   );
 }

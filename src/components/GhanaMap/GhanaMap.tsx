@@ -2,17 +2,112 @@ import { useState, useEffect, useRef } from 'react';
 import { Box, Typography, Stack } from '@mui/material';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// Ghana flag colors
+// CSS for realistic flowing water animation with continuous wave movement
+const waterAnimationStyles = `
+  /* Flowing water animation - waves moving diagonally like river current */
+  @keyframes flowingWater1 {
+    0% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: -200;
+    }
+  }
+
+  @keyframes flowingWater2 {
+    0% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: -160;
+    }
+  }
+
+  @keyframes flowingWater3 {
+    0% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: -120;
+    }
+  }
+
+  /* Water surface shimmer effect */
+  @keyframes waterShimmer {
+    0%, 100% {
+      opacity: 0.15;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  /* Gentle pulse for water body */
+  @keyframes waterPulse {
+    0%, 100% {
+      filter: brightness(1);
+    }
+    50% {
+      filter: brightness(1.05);
+    }
+  }
+
+  /* Wave line animations - creates flowing effect */
+  .flowing-wave-1 {
+    stroke-dasharray: 20 30;
+    animation: flowingWater1 2s linear infinite;
+  }
+
+  .flowing-wave-2 {
+    stroke-dasharray: 15 25;
+    animation: flowingWater2 2.5s linear infinite;
+  }
+
+  .flowing-wave-3 {
+    stroke-dasharray: 25 35;
+    animation: flowingWater3 3s linear infinite;
+  }
+
+  .flowing-wave-4 {
+    stroke-dasharray: 18 28;
+    animation: flowingWater1 2.2s linear infinite;
+  }
+
+  .flowing-wave-5 {
+    stroke-dasharray: 22 32;
+    animation: flowingWater2 2.8s linear infinite;
+  }
+
+  /* Water surface shimmer */
+  .water-shimmer {
+    animation: waterShimmer 4s ease-in-out infinite;
+  }
+
+  /* Base lake subtle animation */
+  #lake-base-layer path {
+    animation: waterPulse 6s ease-in-out infinite;
+  }
+`;
+
+// Official Ghana flag colors (from flag specifications)
+// Red: Blood of forefathers who fought for independence
+// Gold: Mineral wealth of Ghana
+// Green: Forests and natural resources
+// Black: African emancipation and unity (Black Star)
+// Blue: Lake Volta - largest man-made lake
+// Cocoa: Ghana's cocoa heritage (world's 2nd largest producer)
 const COLORS = {
-  red: '#CE1126',
-  gold: '#FCD116',
-  green: '#006B3F',
-  black: '#1A1A1A',
-  lakeBlue: '#4A90D9',
-  lakeBorder: '#2E6BA6',
+  red: '#CE1126',      // Official Ghana Red
+  gold: '#FCD116',     // Official Ghana Gold
+  green: '#006B3F',    // Official Ghana Green
+  black: '#000000',    // Official Black Star
+  blue: '#1E90FF',     // Lake Volta Blue
+  cocoa: '#D2691E',    // Cocoa brown - Ghana's famous export
 };
 
-// Map Ghana regions to portfolio sections
+// Map Ghana regions to portfolio sections using Ghana flag stripe pattern
+// Northern regions = RED, Middle regions = GOLD, Southern regions = GREEN
+// Lake Volta = BLUE (Projects), Black Star = BLACK (Skills)
 const regionMapping: Record<string, {
   sectionId: string;
   sectionName: string;
@@ -20,27 +115,29 @@ const regionMapping: Record<string, {
   hoverColor: string;
   description: string;
 }> = {
+  // Northern regions - RED (top stripe of flag)
   'Upper East': {
-    sectionId: 'skills',
-    sectionName: 'Skills',
+    sectionId: 'about',
+    sectionName: 'About',
     color: COLORS.red,
     hoverColor: '#E8384F',
-    description: 'Technical expertise & capabilities',
+    description: 'Who I am & my story',
   },
   'Northern': {
-    sectionId: 'skills',
-    sectionName: 'Skills',
+    sectionId: 'about',
+    sectionName: 'About',
     color: COLORS.red,
     hoverColor: '#E8384F',
-    description: 'Technical expertise & capabilities',
+    description: 'Who I am & my story',
   },
   'Upper West': {
-    sectionId: 'skills',
-    sectionName: 'Skills',
+    sectionId: 'about',
+    sectionName: 'About',
     color: COLORS.red,
     hoverColor: '#E8384F',
-    description: 'Technical expertise & capabilities',
+    description: 'Who I am & my story',
   },
+  // Middle regions - GOLD (middle stripe of flag)
   'Brong Ahafo': {
     sectionId: 'experience',
     sectionName: 'Experience',
@@ -58,23 +155,24 @@ const regionMapping: Record<string, {
   'Volta': {
     sectionId: 'education',
     sectionName: 'Education',
-    color: COLORS.gold,
-    hoverColor: '#FFE066',
+    color: COLORS.cocoa,
+    hoverColor: '#E07B2D',
     description: 'Academic foundations & learning',
   },
   'Eastern': {
     sectionId: 'education',
     sectionName: 'Education',
-    color: COLORS.gold,
-    hoverColor: '#FFE066',
+    color: COLORS.cocoa,
+    hoverColor: '#E07B2D',
     description: 'Academic foundations & learning',
   },
+  // Southern regions - GREEN (bottom stripe of flag)
   'Western': {
-    sectionId: 'projects',
-    sectionName: 'Projects',
+    sectionId: 'contact',
+    sectionName: 'Contact',
     color: COLORS.green,
     hoverColor: '#00A86B',
-    description: 'Innovation & creative builds',
+    description: 'Get in touch & connect',
   },
   'Central': {
     sectionId: 'contact',
@@ -84,12 +182,30 @@ const regionMapping: Record<string, {
     description: 'Get in touch & connect',
   },
   'Greater Accra': {
-    sectionId: 'about',
-    sectionName: 'About',
-    color: COLORS.red,
-    hoverColor: '#E8384F',
-    description: 'Who I am & my story',
+    sectionId: 'contact',
+    sectionName: 'Contact',
+    color: COLORS.green,
+    hoverColor: '#00A86B',
+    description: 'Get in touch & connect',
   },
+};
+
+// Lake Volta section mapping (Blue water = Projects)
+const LAKE_SECTION = {
+  sectionId: 'projects',
+  sectionName: 'Projects',
+  color: COLORS.blue,
+  hoverColor: '#4AA8FF',
+  description: 'Innovation & creative builds',
+};
+
+// Black Star section mapping (Skills)
+const STAR_SECTION = {
+  sectionId: 'skills',
+  sectionName: 'Skills',
+  color: COLORS.black,
+  hoverColor: '#333333',
+  description: 'Technical expertise & capabilities',
 };
 
 interface GhanaMapProps {
@@ -108,6 +224,24 @@ export function GhanaMap({ onRegionClick }: GhanaMapProps) {
   const [svgLoaded, setSvgLoaded] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
+
+  // Inject water animation styles once
+  useEffect(() => {
+    const styleId = 'ghana-map-water-styles';
+    if (!document.getElementById(styleId)) {
+      const styleElement = document.createElement('style');
+      styleElement.id = styleId;
+      styleElement.textContent = waterAnimationStyles;
+      document.head.appendChild(styleElement);
+    }
+    return () => {
+      // Cleanup on unmount
+      const existingStyle = document.getElementById(styleId);
+      if (existingStyle) {
+        existingStyle.remove();
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const loadSvg = async () => {
@@ -184,35 +318,198 @@ export function GhanaMap({ onRegionClick }: GhanaMapProps) {
               const lakeGroup = lakeDoc.querySelector('#lake-volta');
 
               if (lakeGroup) {
-                // Clone the lake group and add it to our map
-                const importedLake = document.importNode(lakeGroup, true);
-                (importedLake as SVGGElement).style.pointerEvents = 'none';
+                // Create SVG defs for water effects
+                let defs = svgElement.querySelector('defs');
+                if (!defs) {
+                  defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+                  svgElement.insertBefore(defs, svgElement.firstChild);
+                }
 
-                // Style all paths in the lake group
-                const lakePaths = importedLake.querySelectorAll('path');
+                // Create gradient for water depth effect (base color)
+                const depthGradient = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient');
+                depthGradient.setAttribute('id', 'waterDepth');
+                depthGradient.setAttribute('gradientUnits', 'userSpaceOnUse');
+                depthGradient.setAttribute('x1', '520');
+                depthGradient.setAttribute('y1', '400');
+                depthGradient.setAttribute('x2', '580');
+                depthGradient.setAttribute('y2', '850');
+
+                // Blue gradient for Lake Volta (Projects section color)
+                const depthStops = [
+                  { offset: '0%', color: '#4DB8FF' },   // Lighter blue at top
+                  { offset: '30%', color: '#1E90FF' },  // Dodger blue (matches COLORS.blue)
+                  { offset: '60%', color: '#1A7FE8' },
+                  { offset: '100%', color: '#1565C0' }, // Deeper blue at bottom
+                ];
+
+                depthStops.forEach((s) => {
+                  const stop = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
+                  stop.setAttribute('offset', s.offset);
+                  stop.setAttribute('stop-color', s.color);
+                  depthGradient.appendChild(stop);
+                });
+
+                defs.appendChild(depthGradient);
+
+                // Create clipPath from lake shape for wave overlays
+                const lakeClipPath = document.createElementNS('http://www.w3.org/2000/svg', 'clipPath');
+                lakeClipPath.setAttribute('id', 'lakeClip');
+
+                const lakePaths = lakeGroup.querySelectorAll('path');
                 lakePaths.forEach((path) => {
-                  path.setAttribute('fill', COLORS.lakeBlue);
-                  path.setAttribute('stroke', COLORS.lakeBorder);
+                  const clipPath = path.cloneNode(true) as SVGPathElement;
+                  lakeClipPath.appendChild(clipPath);
+                });
+                defs.appendChild(lakeClipPath);
+
+                // Clone the lake group - Base layer (deep water color)
+                // Lake Volta is clickable and navigates to Projects section
+                const importedLake = document.importNode(lakeGroup, true);
+                importedLake.setAttribute('id', 'lake-base-layer');
+
+                // Style base lake paths with depth gradient and make clickable
+                const baseLakePaths = importedLake.querySelectorAll('path');
+                baseLakePaths.forEach((path) => {
+                  path.setAttribute('fill', 'url(#waterDepth)');
+                  path.setAttribute('stroke', '#1565C0');
                   path.setAttribute('stroke-width', '1');
-                  path.setAttribute('opacity', '0.85');
+                  path.setAttribute('stroke-opacity', '0.6');
+                  path.style.cursor = 'pointer';
+                  path.style.transition = 'all 0.2s ease';
+
+                  // Lake hover - show Projects tooltip
+                  path.addEventListener('mouseenter', () => {
+                    path.style.filter = 'brightness(1.15) drop-shadow(0 4px 12px rgba(30, 144, 255, 0.4))';
+                    path.setAttribute('stroke-width', '2');
+                    setHoveredRegion({
+                      name: 'Lake Volta',
+                      sectionName: LAKE_SECTION.sectionName,
+                      description: LAKE_SECTION.description,
+                      color: LAKE_SECTION.color,
+                    });
+                  });
+
+                  path.addEventListener('mouseleave', () => {
+                    path.style.filter = 'none';
+                    path.setAttribute('stroke-width', '1');
+                    setHoveredRegion(null);
+                  });
+
+                  // Lake click - navigate to Projects
+                  path.addEventListener('click', () => {
+                    if (onRegionClick) {
+                      onRegionClick(LAKE_SECTION.sectionId);
+                    }
+                    document.getElementById(LAKE_SECTION.sectionId)?.scrollIntoView({ behavior: 'smooth' });
+                  });
                 });
 
                 svgElement.appendChild(importedLake);
+
+                // Create flowing wave lines that move through the lake
+                // This creates actual "flowing water" effect using animated dashed lines
+                const waveGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                waveGroup.setAttribute('id', 'flowing-water-waves');
+                waveGroup.setAttribute('clip-path', 'url(#lakeClip)');
+                waveGroup.style.pointerEvents = 'none';
+
+                // Define wave paths that flow through the lake area
+                // These curved lines simulate water currents
+                const wavePaths = [
+                  // Upper section waves
+                  { d: 'M480,420 Q520,415 560,425 Q600,435 640,430', class: 'flowing-wave-1', color: 'rgba(135, 210, 255, 0.5)', width: '2' },
+                  { d: 'M500,450 Q540,440 580,450 Q620,460 660,455', class: 'flowing-wave-2', color: 'rgba(120, 195, 245, 0.45)', width: '1.8' },
+                  { d: 'M490,480 Q530,475 570,485 Q610,495 650,490', class: 'flowing-wave-3', color: 'rgba(140, 215, 255, 0.4)', width: '1.5' },
+
+                  // Middle section waves
+                  { d: 'M510,520 Q550,510 590,520 Q630,530 660,525', class: 'flowing-wave-4', color: 'rgba(125, 200, 250, 0.5)', width: '2' },
+                  { d: 'M520,560 Q555,550 590,560 Q625,570 650,565', class: 'flowing-wave-1', color: 'rgba(115, 190, 245, 0.45)', width: '1.8' },
+                  { d: 'M530,600 Q560,590 590,600 Q620,610 640,605', class: 'flowing-wave-2', color: 'rgba(130, 205, 250, 0.4)', width: '1.5' },
+
+                  // Lower section waves
+                  { d: 'M540,650 Q570,640 600,650 Q625,660 640,655', class: 'flowing-wave-3', color: 'rgba(120, 195, 245, 0.5)', width: '2' },
+                  { d: 'M545,700 Q572,690 598,700 Q618,710 630,705', class: 'flowing-wave-4', color: 'rgba(135, 210, 255, 0.45)', width: '1.8' },
+                  { d: 'M550,750 Q575,740 600,750 Q615,760 625,755', class: 'flowing-wave-5', color: 'rgba(125, 200, 250, 0.4)', width: '1.5' },
+
+                  // Deep section waves
+                  { d: 'M555,800 Q578,790 600,800 Q612,810 620,805', class: 'flowing-wave-1', color: 'rgba(110, 185, 240, 0.5)', width: '1.8' },
+                  { d: 'M560,840 Q580,830 598,840 Q608,850 615,845', class: 'flowing-wave-2', color: 'rgba(120, 195, 245, 0.4)', width: '1.5' },
+
+                  // Additional subtle current lines
+                  { d: 'M495,440 Q535,432 575,442 Q615,452 645,447', class: 'flowing-wave-5', color: 'rgba(150, 220, 255, 0.35)', width: '1.2' },
+                  { d: 'M515,540 Q550,532 585,542 Q620,552 645,547', class: 'flowing-wave-3', color: 'rgba(145, 215, 255, 0.35)', width: '1.2' },
+                  { d: 'M535,640 Q565,632 595,642 Q620,652 635,647', class: 'flowing-wave-1', color: 'rgba(140, 210, 250, 0.35)', width: '1.2' },
+                ];
+
+                wavePaths.forEach((wave) => {
+                  const waveLine = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                  waveLine.setAttribute('d', wave.d);
+                  waveLine.setAttribute('fill', 'none');
+                  waveLine.setAttribute('stroke', wave.color);
+                  waveLine.setAttribute('stroke-width', wave.width);
+                  waveLine.setAttribute('stroke-linecap', 'round');
+                  waveLine.setAttribute('class', wave.class);
+                  waveGroup.appendChild(waveLine);
+                });
+
+                svgElement.appendChild(waveGroup);
+
+                // Add a second set of wave lines with different timing for more depth
+                const waveGroup2 = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                waveGroup2.setAttribute('id', 'flowing-water-waves-2');
+                waveGroup2.setAttribute('clip-path', 'url(#lakeClip)');
+                waveGroup2.style.pointerEvents = 'none';
+                waveGroup2.style.opacity = '0.7';
+
+                const wavePaths2 = [
+                  { d: 'M485,435 Q525,428 565,438 Q605,448 640,443', class: 'flowing-wave-3', color: 'rgba(160, 225, 255, 0.4)', width: '1.5' },
+                  { d: 'M505,505 Q545,498 585,508 Q625,518 655,513', class: 'flowing-wave-5', color: 'rgba(155, 220, 255, 0.35)', width: '1.3' },
+                  { d: 'M525,580 Q560,573 595,583 Q630,593 655,588', class: 'flowing-wave-1', color: 'rgba(150, 215, 250, 0.35)', width: '1.3' },
+                  { d: 'M535,670 Q565,663 595,673 Q625,683 645,678', class: 'flowing-wave-4', color: 'rgba(145, 210, 250, 0.35)', width: '1.3' },
+                  { d: 'M548,770 Q573,763 598,773 Q618,783 628,778', class: 'flowing-wave-2', color: 'rgba(140, 205, 245, 0.35)', width: '1.2' },
+                ];
+
+                wavePaths2.forEach((wave) => {
+                  const waveLine = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                  waveLine.setAttribute('d', wave.d);
+                  waveLine.setAttribute('fill', 'none');
+                  waveLine.setAttribute('stroke', wave.color);
+                  waveLine.setAttribute('stroke-width', wave.width);
+                  waveLine.setAttribute('stroke-linecap', 'round');
+                  waveLine.setAttribute('class', wave.class);
+                  waveGroup2.appendChild(waveLine);
+                });
+
+                svgElement.appendChild(waveGroup2);
+
+                // Add surface shimmer highlights
+                const shimmerGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                shimmerGroup.setAttribute('id', 'water-shimmer');
+                shimmerGroup.style.pointerEvents = 'none';
+
+                baseLakePaths.forEach((path) => {
+                  const shimmerPath = path.cloneNode(true) as SVGPathElement;
+                  shimmerPath.setAttribute('fill', 'rgba(255, 255, 255, 0.06)');
+                  shimmerPath.setAttribute('stroke', 'none');
+                  shimmerPath.setAttribute('class', 'water-shimmer');
+                  shimmerGroup.appendChild(shimmerPath);
+                });
+
+                svgElement.appendChild(shimmerGroup);
               }
             } catch (lakeError) {
               console.warn('Could not load Lake Volta SVG:', lakeError);
             }
 
-            // Add Black Star of Ghana - positioned in the Northern/red region
+            // Add Black Star of Ghana - clickable, navigates to Skills section
             // The viewBox is 0 0 800 1160
             const starGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
             starGroup.setAttribute('id', 'black-star');
-            starGroup.style.pointerEvents = 'none';
 
             // Create a 5-pointed star - positioned in the upper portion (Northern region)
-            const starSize = 45;
+            const starSize = 60;
             const starCenterX = 400;
-            const starCenterY = 350; // Moved UP into the red/Northern region
+            const starCenterY = 300;
             const starPoints = [];
 
             for (let i = 0; i < 5; i++) {
@@ -234,7 +531,36 @@ export function GhanaMap({ onRegionClick }: GhanaMapProps) {
             star.setAttribute('fill', COLORS.black);
             star.setAttribute('stroke', COLORS.black);
             star.setAttribute('stroke-width', '1');
+            star.style.cursor = 'pointer';
             star.style.filter = 'drop-shadow(0 3px 6px rgba(0,0,0,0.5))';
+            star.style.transition = 'all 0.2s ease';
+
+            // Star hover - show Skills tooltip
+            star.addEventListener('mouseenter', () => {
+              star.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.6)) brightness(1.3)';
+              star.style.transform = 'scale(1.1)';
+              star.style.transformOrigin = 'center';
+              setHoveredRegion({
+                name: 'Black Star',
+                sectionName: STAR_SECTION.sectionName,
+                description: STAR_SECTION.description,
+                color: STAR_SECTION.color,
+              });
+            });
+
+            star.addEventListener('mouseleave', () => {
+              star.style.filter = 'drop-shadow(0 3px 6px rgba(0,0,0,0.5))';
+              star.style.transform = 'scale(1)';
+              setHoveredRegion(null);
+            });
+
+            // Star click - navigate to Skills
+            star.addEventListener('click', () => {
+              if (onRegionClick) {
+                onRegionClick(STAR_SECTION.sectionId);
+              }
+              document.getElementById(STAR_SECTION.sectionId)?.scrollIntoView({ behavior: 'smooth' });
+            });
 
             starGroup.appendChild(star);
             svgElement.appendChild(starGroup);
@@ -299,91 +625,150 @@ export function GhanaMap({ onRegionClick }: GhanaMapProps) {
         </Box>
       )}
 
-      {/* Hover tooltip */}
+      {/* Hover tooltip - Star badge with section color */}
       <AnimatePresence>
         {hoveredRegion && (
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            transition={{ duration: 0.2 }}
+            initial={{ opacity: 0, scale: 0.7, rotate: -10 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            exit={{ opacity: 0, scale: 0.7, rotate: 10 }}
+            transition={{ duration: 0.25, ease: [0.34, 1.56, 0.64, 1] }}
             style={{
               position: 'absolute',
-              bottom: -100,
-              left: '50%',
-              transform: 'translateX(-50%)',
-              width: '100%',
-              maxWidth: 300,
+              bottom: 40,
+              right: -90,
               zIndex: 10,
             }}
           >
-            <Box
-              sx={{
-                bgcolor: 'background.paper',
-                borderRadius: 3,
-                p: 2.5,
-                boxShadow: '0 12px 40px rgba(0,0,0,0.2)',
-                border: '3px solid',
-                borderColor: hoveredRegion.color,
-                textAlign: 'center',
-                position: 'relative',
-                overflow: 'hidden',
-              }}
-            >
-              {/* Colored accent bar */}
-              <Box
-                sx={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: 4,
-                  bgcolor: hoveredRegion.color,
-                }}
-              />
-              <Typography
-                variant="overline"
-                sx={{
-                  color: 'text.hint',
-                  letterSpacing: 2,
-                  fontSize: '0.65rem',
-                  display: 'block',
-                  mb: 0.5,
-                }}
-              >
-                {hoveredRegion.name} Region
-              </Typography>
-              <Typography
-                variant="h5"
-                sx={{
-                  fontWeight: 700,
-                  color: hoveredRegion.color,
-                  mb: 0.5,
-                }}
-              >
-                {hoveredRegion.sectionName}
-              </Typography>
-              <Typography
-                variant="body2"
-                sx={{
-                  color: 'text.secondary',
-                  fontSize: '0.85rem',
-                }}
-              >
-                {hoveredRegion.description}
-              </Typography>
-              <Typography
-                variant="caption"
-                sx={{
-                  display: 'block',
-                  mt: 1,
-                  color: 'text.hint',
-                  fontSize: '0.7rem',
-                }}
-              >
-                Click to navigate
-              </Typography>
-            </Box>
+            {/* Star badge tooltip */}
+            {(() => {
+              const isLightBg = hoveredRegion.color === COLORS.gold || hoveredRegion.color === COLORS.cocoa;
+              const textColor = isLightBg ? '#1a1a1a' : '#ffffff';
+              const subtleColor = isLightBg ? 'rgba(0,0,0,0.55)' : 'rgba(255,255,255,0.75)';
+              const hintColor = isLightBg ? 'rgba(0,0,0,0.45)' : 'rgba(255,255,255,0.6)';
+
+              return (
+                <Box
+                  sx={{
+                    position: 'relative',
+                    width: 220,
+                    height: 220,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  {/* SVG Star with gradient and glow */}
+                  <svg
+                    viewBox="0 0 100 100"
+                    style={{
+                      position: 'absolute',
+                      width: '100%',
+                      height: '100%',
+                      filter: `drop-shadow(0 6px 20px ${hoveredRegion.color}66) drop-shadow(0 2px 8px rgba(0,0,0,0.3))`,
+                    }}
+                  >
+                    <defs>
+                      {/* Gradient for depth */}
+                      <linearGradient id="starGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor={hoveredRegion.color} stopOpacity="1" />
+                        <stop offset="50%" stopColor={hoveredRegion.color} stopOpacity="0.95" />
+                        <stop offset="100%" stopColor={hoveredRegion.color} stopOpacity="0.85" />
+                      </linearGradient>
+                      {/* Inner highlight */}
+                      <radialGradient id="starHighlight" cx="30%" cy="30%" r="50%">
+                        <stop offset="0%" stopColor="rgba(255,255,255,0.25)" />
+                        <stop offset="100%" stopColor="rgba(255,255,255,0)" />
+                      </radialGradient>
+                    </defs>
+                    {/* Main star - wider, more badge-like shape */}
+                    <polygon
+                      points="50,2 62,38 98,38 69,60 80,96 50,74 20,96 31,60 2,38 38,38"
+                      fill="url(#starGradient)"
+                      stroke={isLightBg ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.2)'}
+                      strokeWidth="0.5"
+                    />
+                    {/* Highlight overlay */}
+                    <polygon
+                      points="50,2 62,38 98,38 69,60 80,96 50,74 20,96 31,60 2,38 38,38"
+                      fill="url(#starHighlight)"
+                    />
+                  </svg>
+
+                  {/* Text content - centered in star */}
+                  <Box
+                    sx={{
+                      position: 'relative',
+                      zIndex: 1,
+                      textAlign: 'center',
+                      mt: -1,
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        color: subtleColor,
+                        letterSpacing: 1.5,
+                        fontSize: '0.6rem',
+                        fontWeight: 600,
+                        textTransform: 'uppercase',
+                        display: 'block',
+                        lineHeight: 1,
+                      }}
+                    >
+                      {hoveredRegion.name}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontWeight: 800,
+                        color: textColor,
+                        fontSize: '1.35rem',
+                        lineHeight: 1.1,
+                        mt: 0.75,
+                        textShadow: isLightBg ? 'none' : '0 1px 2px rgba(0,0,0,0.2)',
+                      }}
+                    >
+                      {hoveredRegion.sectionName}
+                    </Typography>
+                    <Box
+                      sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: 0.5,
+                        mt: 1,
+                      }}
+                    >
+                      <Box
+                        sx={{
+                          width: 4,
+                          height: 4,
+                          borderRadius: '50%',
+                          bgcolor: hintColor,
+                        }}
+                      />
+                      <Typography
+                        sx={{
+                          color: hintColor,
+                          fontSize: '0.65rem',
+                          fontWeight: 500,
+                          letterSpacing: 0.5,
+                        }}
+                      >
+                        Click to explore
+                      </Typography>
+                      <Box
+                        sx={{
+                          width: 4,
+                          height: 4,
+                          borderRadius: '50%',
+                          bgcolor: hintColor,
+                        }}
+                      />
+                    </Box>
+                  </Box>
+                </Box>
+              );
+            })()}
           </motion.div>
         )}
       </AnimatePresence>
@@ -391,128 +776,32 @@ export function GhanaMap({ onRegionClick }: GhanaMapProps) {
   );
 }
 
-// Legend Component
+// Legend Component - compact version right below map
 export function MapLegend() {
+  // Ghana flag colors: Red (north), Gold (middle), Green (south)
+  // Plus: Blue (Lake Volta = Projects), Black (Star = Skills)
   const legendItems = [
-    { label: 'About', color: COLORS.red, sectionId: 'about' },
-    { label: 'Experience', color: COLORS.gold, sectionId: 'experience' },
-    { label: 'Projects', color: COLORS.green, sectionId: 'projects' },
-    { label: 'Skills', color: COLORS.red, sectionId: 'skills' },
-    { label: 'Education', color: COLORS.gold, sectionId: 'education' },
-    { label: 'Contact', color: COLORS.green, sectionId: 'contact' },
-  ];
-
-  const mapFeatures = [
-    { label: 'Lake Volta', color: COLORS.lakeBlue },
-    { label: 'Black Star', color: COLORS.black },
+    { label: 'About', color: COLORS.red, sectionId: 'about' },            // Red regions (north)
+    { label: 'Experience', color: COLORS.gold, sectionId: 'experience' }, // Gold regions (middle)
+    { label: 'Education', color: COLORS.cocoa, sectionId: 'education' },  // Cocoa regions (Ghana's heritage)
+    { label: 'Projects', color: COLORS.blue, sectionId: 'projects' },     // Lake Volta (blue water)
+    { label: 'Skills', color: COLORS.black, sectionId: 'skills' },        // Black Star
+    { label: 'Contact', color: COLORS.green, sectionId: 'contact' },      // Green regions (south)
   ];
 
   return (
-    <Box sx={{ mt: 10 }}>
-      {/* Ghana Flag */}
-      <Box sx={{ mb: 3, textAlign: 'center' }}>
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <Box
-            sx={{
-              display: 'inline-flex',
-              flexDirection: 'column',
-              width: 100,
-              height: 66,
-              borderRadius: 1,
-              overflow: 'hidden',
-              boxShadow: '0 4px 16px rgba(0,0,0,0.15)',
-              border: '1px solid rgba(0,0,0,0.1)',
-            }}
-          >
-            <Box sx={{ flex: 1, bgcolor: COLORS.red }} />
-            <Box
-              sx={{
-                flex: 1,
-                bgcolor: COLORS.gold,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <svg width="22" height="22" viewBox="0 0 24 24" style={{ marginTop: -1 }}>
-                <polygon
-                  points="12,2 15,9 22,9 16,14 18,22 12,17 6,22 8,14 2,9 9,9"
-                  fill={COLORS.black}
-                />
-              </svg>
-            </Box>
-            <Box sx={{ flex: 1, bgcolor: COLORS.green }} />
-          </Box>
-        </motion.div>
-        <Typography
-          variant="caption"
-          sx={{
-            color: 'text.hint',
-            display: 'block',
-            mt: 1.5,
-            fontSize: '0.7rem',
-            letterSpacing: 1,
-          }}
-        >
-          Proudly Ghanaian
-        </Typography>
-      </Box>
-
-      {/* Map features legend */}
-      <Stack
-        direction="row"
-        spacing={2}
-        justifyContent="center"
-        sx={{ mb: 2 }}
-      >
-        {mapFeatures.map((feature) => (
-          <Box
-            key={feature.label}
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 0.75,
-            }}
-          >
-            <Box
-              sx={{
-                width: 12,
-                height: 12,
-                borderRadius: feature.label === 'Black Star' ? '0' : '50%',
-                bgcolor: feature.color,
-                clipPath: feature.label === 'Black Star'
-                  ? 'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)'
-                  : 'none',
-              }}
-            />
-            <Typography
-              variant="caption"
-              sx={{
-                color: 'text.hint',
-                fontSize: '0.65rem',
-              }}
-            >
-              {feature.label}
-            </Typography>
-          </Box>
-        ))}
-      </Stack>
-
+    <Box sx={{ mt: 3 }}>
       <Typography
-        variant="overline"
+        variant="caption"
         sx={{
           color: 'text.secondary',
-          fontWeight: 600,
+          fontWeight: 500,
           display: 'block',
-          mb: 2,
-          letterSpacing: 2,
+          mb: 1.5,
+          letterSpacing: 1,
           textAlign: 'center',
           fontSize: '0.65rem',
+          textTransform: 'uppercase',
         }}
       >
         Click any region to navigate
@@ -521,16 +810,16 @@ export function MapLegend() {
       <Stack
         direction="row"
         flexWrap="wrap"
-        gap={1.5}
+        gap={1}
         justifyContent="center"
       >
         {legendItems.map((item, index) => (
           <motion.div
             key={item.label}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 5 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: index * 0.05, duration: 0.3 }}
+            transition={{ delay: index * 0.03, duration: 0.2 }}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.98 }}
           >
@@ -542,9 +831,9 @@ export function MapLegend() {
               sx={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 1,
-                px: 1.5,
-                py: 0.75,
+                gap: 0.75,
+                px: 1.25,
+                py: 0.5,
                 bgcolor: 'transparent',
                 border: '1px solid',
                 borderColor: 'divider',
@@ -559,8 +848,8 @@ export function MapLegend() {
             >
               <Box
                 sx={{
-                  width: 10,
-                  height: 10,
+                  width: 8,
+                  height: 8,
                   borderRadius: '50%',
                   bgcolor: item.color,
                 }}
@@ -570,7 +859,7 @@ export function MapLegend() {
                 sx={{
                   fontWeight: 500,
                   color: 'text.primary',
-                  fontSize: '0.7rem',
+                  fontSize: '0.65rem',
                 }}
               >
                 {item.label}
