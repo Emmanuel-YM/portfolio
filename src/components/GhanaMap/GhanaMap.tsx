@@ -224,6 +224,41 @@ export function GhanaMap({ onRegionClick }: GhanaMapProps) {
   const [svgLoaded, setSvgLoaded] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pendingHoverRef = useRef<HoveredRegion | null>(null);
+
+  // Debounced hover handlers to prevent flickering
+  // Uses a longer delay and checks if a new hover is pending before clearing
+  const handleHover = (region: HoveredRegion | null) => {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+      hoverTimeoutRef.current = null;
+    }
+
+    if (region) {
+      // Immediately show new region, cancel any pending clear
+      pendingHoverRef.current = region;
+      setHoveredRegion(region);
+    } else {
+      // Mark that we want to clear, but wait to see if another region takes over
+      pendingHoverRef.current = null;
+      hoverTimeoutRef.current = setTimeout(() => {
+        // Only clear if no new hover has been set
+        if (pendingHoverRef.current === null) {
+          setHoveredRegion(null);
+        }
+      }, 100);
+    }
+  };
+
+  // Cleanup hover timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (hoverTimeoutRef.current) {
+        clearTimeout(hoverTimeoutRef.current);
+      }
+    };
+  }, []);
 
   // Inject water animation styles once
   useEffect(() => {
@@ -283,7 +318,7 @@ export function GhanaMap({ onRegionClick }: GhanaMapProps) {
                   path.style.fill = mapping.hoverColor;
                   path.style.strokeWidth = '3';
                   path.style.filter = 'brightness(1.1) drop-shadow(0 4px 12px rgba(0,0,0,0.3))';
-                  setHoveredRegion({
+                  handleHover({
                     name: regionName,
                     sectionName: mapping.sectionName,
                     description: mapping.description,
@@ -296,7 +331,7 @@ export function GhanaMap({ onRegionClick }: GhanaMapProps) {
                   path.style.fill = mapping.color;
                   path.style.strokeWidth = '2';
                   path.style.filter = 'none';
-                  setHoveredRegion(null);
+                  handleHover(null);
                 });
 
                 // Click
@@ -367,7 +402,8 @@ export function GhanaMap({ onRegionClick }: GhanaMapProps) {
                 const importedLake = document.importNode(lakeGroup, true);
                 importedLake.setAttribute('id', 'lake-base-layer');
 
-                // Style base lake paths with depth gradient and make clickable
+                // Style base lake paths with depth gradient
+                // Enable pointer events directly on the visual layer
                 const baseLakePaths = importedLake.querySelectorAll('path');
                 baseLakePaths.forEach((path) => {
                   path.setAttribute('fill', 'url(#waterDepth)');
@@ -379,9 +415,11 @@ export function GhanaMap({ onRegionClick }: GhanaMapProps) {
 
                   // Lake hover - show Projects tooltip
                   path.addEventListener('mouseenter', () => {
-                    path.style.filter = 'brightness(1.15) drop-shadow(0 4px 12px rgba(30, 144, 255, 0.4))';
-                    path.setAttribute('stroke-width', '2');
-                    setHoveredRegion({
+                    baseLakePaths.forEach((p) => {
+                      p.style.filter = 'brightness(1.15) drop-shadow(0 4px 12px rgba(30, 144, 255, 0.4))';
+                      p.setAttribute('stroke-width', '2');
+                    });
+                    handleHover({
                       name: 'Lake Volta',
                       sectionName: LAKE_SECTION.sectionName,
                       description: LAKE_SECTION.description,
@@ -390,9 +428,11 @@ export function GhanaMap({ onRegionClick }: GhanaMapProps) {
                   });
 
                   path.addEventListener('mouseleave', () => {
-                    path.style.filter = 'none';
-                    path.setAttribute('stroke-width', '1');
-                    setHoveredRegion(null);
+                    baseLakePaths.forEach((p) => {
+                      p.style.filter = 'none';
+                      p.setAttribute('stroke-width', '1');
+                    });
+                    handleHover(null);
                   });
 
                   // Lake click - navigate to Projects
@@ -540,7 +580,7 @@ export function GhanaMap({ onRegionClick }: GhanaMapProps) {
               star.style.filter = 'drop-shadow(0 6px 12px rgba(0,0,0,0.6)) brightness(1.3)';
               star.style.transform = 'scale(1.1)';
               star.style.transformOrigin = 'center';
-              setHoveredRegion({
+              handleHover({
                 name: 'Black Star',
                 sectionName: STAR_SECTION.sectionName,
                 description: STAR_SECTION.description,
@@ -551,7 +591,7 @@ export function GhanaMap({ onRegionClick }: GhanaMapProps) {
             star.addEventListener('mouseleave', () => {
               star.style.filter = 'drop-shadow(0 3px 6px rgba(0,0,0,0.5))';
               star.style.transform = 'scale(1)';
-              setHoveredRegion(null);
+              handleHover(null);
             });
 
             // Star click - navigate to Skills
@@ -626,13 +666,14 @@ export function GhanaMap({ onRegionClick }: GhanaMapProps) {
       )}
 
       {/* Hover tooltip - Star badge with section color */}
-      <AnimatePresence>
+      <AnimatePresence mode="wait">
         {hoveredRegion && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.7, rotate: -10 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            exit={{ opacity: 0, scale: 0.7, rotate: 10 }}
-            transition={{ duration: 0.25, ease: [0.34, 1.56, 0.64, 1] }}
+            key="star-tooltip"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            transition={{ duration: 0.15, ease: 'easeOut' }}
             style={{
               position: 'absolute',
               bottom: 40,
@@ -646,6 +687,9 @@ export function GhanaMap({ onRegionClick }: GhanaMapProps) {
               const textColor = isLightBg ? '#1a1a1a' : '#ffffff';
               const subtleColor = isLightBg ? 'rgba(0,0,0,0.55)' : 'rgba(255,255,255,0.75)';
               const hintColor = isLightBg ? 'rgba(0,0,0,0.45)' : 'rgba(255,255,255,0.6)';
+              // Create unique gradient ID based on color to prevent conflicts
+              const gradientId = `starGradient-${hoveredRegion.color.replace('#', '')}`;
+              const highlightId = `starHighlight-${hoveredRegion.color.replace('#', '')}`;
 
               return (
                 <Box
@@ -670,13 +714,13 @@ export function GhanaMap({ onRegionClick }: GhanaMapProps) {
                   >
                     <defs>
                       {/* Gradient for depth */}
-                      <linearGradient id="starGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stopColor={hoveredRegion.color} stopOpacity="1" />
                         <stop offset="50%" stopColor={hoveredRegion.color} stopOpacity="0.95" />
                         <stop offset="100%" stopColor={hoveredRegion.color} stopOpacity="0.85" />
                       </linearGradient>
                       {/* Inner highlight */}
-                      <radialGradient id="starHighlight" cx="30%" cy="30%" r="50%">
+                      <radialGradient id={highlightId} cx="30%" cy="30%" r="50%">
                         <stop offset="0%" stopColor="rgba(255,255,255,0.25)" />
                         <stop offset="100%" stopColor="rgba(255,255,255,0)" />
                       </radialGradient>
@@ -684,14 +728,14 @@ export function GhanaMap({ onRegionClick }: GhanaMapProps) {
                     {/* Main star - wider, more badge-like shape */}
                     <polygon
                       points="50,2 62,38 98,38 69,60 80,96 50,74 20,96 31,60 2,38 38,38"
-                      fill="url(#starGradient)"
+                      fill={`url(#${gradientId})`}
                       stroke={isLightBg ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.2)'}
                       strokeWidth="0.5"
                     />
                     {/* Highlight overlay */}
                     <polygon
                       points="50,2 62,38 98,38 69,60 80,96 50,74 20,96 31,60 2,38 38,38"
-                      fill="url(#starHighlight)"
+                      fill={`url(#${highlightId})`}
                     />
                   </svg>
 

@@ -100,7 +100,7 @@ export function Footer() {
               <EmailIcon />
             </IconButton>
             <IconButton
-              href="https://github.com"
+              href="https://github.com/Emmanuel-YM"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"

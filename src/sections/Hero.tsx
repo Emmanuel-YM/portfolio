@@ -244,7 +244,7 @@ export function Hero() {
                 </Typography>
                 {[
                   { icon: <LinkedInIcon sx={{ fontSize: '1.2rem' }} />, href: profile.contact.linkedin, label: 'LinkedIn' },
-                  { icon: <GitHubIcon sx={{ fontSize: '1.2rem' }} />, href: 'https://github.com', label: 'GitHub' },
+                  { icon: <GitHubIcon sx={{ fontSize: '1.2rem' }} />, href: 'https://github.com/Emmanuel-YM', label: 'GitHub' },
                 ].map((social) => (
                   <Link
                     key={social.label}
