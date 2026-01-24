@@ -1,9 +1,9 @@
-import { Box, Typography, Stack } from '@mui/material';
+import { Box, Typography, Stack, Tooltip } from '@mui/material';
 import { motion } from 'framer-motion';
 import { Section } from '../components';
 
 const skills = [
-  'React/TypeScript',
+  'React/TypeScript/JavaScript',
   'Node.js',
   'Python',
   'FastAPI',
@@ -30,6 +30,7 @@ export function About() {
             mb: 3,
             lineHeight: 1.8,
             fontSize: '1.0625rem',
+            textAlign: 'justify',
           }}
         >
           I'm a software engineer passionate about building innovative solutions that make a real difference.
@@ -43,17 +44,14 @@ export function About() {
             mb: 3,
             lineHeight: 1.8,
             fontSize: '1.0625rem',
+            textAlign: 'justify',
           }}
         >
           Currently, I'm engineering fintech solutions at{' '}
           <Box component="span" sx={{ color: 'text.primary', fontWeight: 500 }}>
             hiveonline
-          </Box>{' '}
-          while teaching the next generation of software engineers at{' '}
-          <Box component="span" sx={{ color: 'text.primary', fontWeight: 500 }}>
-            African Leadership University
           </Box>
-          . This dual role keeps me grounded in both cutting-edge development and foundational principles.
+          , building digital cooperative platforms that enable financial inclusion for underserved communities across Africa.
         </Typography>
         <Typography
           variant="body1"
@@ -62,6 +60,7 @@ export function About() {
             mb: 5,
             lineHeight: 1.8,
             fontSize: '1.0625rem',
+            textAlign: 'justify',
           }}
         >
           My work often sits at the intersection of technology and social impact—from digitizing savings groups
@@ -128,9 +127,9 @@ export function About() {
           spacing={{ xs: 3, sm: 6, md: 8 }}
         >
           {[
-            { value: '3+', label: 'Years Experience' },
-            { value: '150+', label: 'Students Taught' },
-            { value: '5', label: 'Countries Impacted' },
+            { value: '5+', label: 'Years Experience', tooltip: null },
+            { value: '10+', label: 'Projects Delivered', tooltip: null },
+            { value: '8', label: 'Countries Impacted', tooltip: 'India, USA, Ghana, Mozambique, Kenya, Lebanon, Rwanda, South Africa' },
           ].map((stat, index) => (
             <motion.div
               key={stat.label}
@@ -139,20 +138,32 @@ export function About() {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
             >
-              <Stack direction="row" alignItems="baseline" spacing={1}>
-                <Typography
-                  variant="h4"
-                  sx={{
-                    fontWeight: 700,
-                    color: '#CE1126',
-                  }}
+              <Tooltip
+                title={stat.tooltip || ''}
+                arrow
+                disableHoverListener={!stat.tooltip}
+                placement="top"
+              >
+                <Stack
+                  direction="row"
+                  alignItems="baseline"
+                  spacing={1}
+                  sx={stat.tooltip ? { cursor: 'help' } : {}}
                 >
-                  {stat.value}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {stat.label}
-                </Typography>
-              </Stack>
+                  <Typography
+                    variant="h4"
+                    sx={{
+                      fontWeight: 700,
+                      color: '#CE1126',
+                    }}
+                  >
+                    {stat.value}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {stat.label}
+                  </Typography>
+                </Stack>
+              </Tooltip>
             </motion.div>
           ))}
         </Stack>

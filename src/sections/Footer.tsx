@@ -41,6 +41,7 @@ export function Footer() {
               sx={{
                 color: 'grey.400',
                 maxWidth: 300,
+                textAlign: 'justify',
               }}
             >
               Software Engineer building impactful solutions at the intersection of fintech, IoT, and education.

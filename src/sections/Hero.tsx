@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Box, Container, Typography, Stack, Link, useTheme, useMediaQuery, Button, Modal, IconButton, CircularProgress } from '@mui/material';
+import { Box, Container, Typography, Stack, Link, useTheme, useMediaQuery, Button, Modal, IconButton, CircularProgress, Tooltip } from '@mui/material';
 import { motion, AnimatePresence } from 'framer-motion';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
@@ -7,11 +7,14 @@ import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import CloseIcon from '@mui/icons-material/Close';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import FullscreenIcon from '@mui/icons-material/Fullscreen';
+import FullscreenExitIcon from '@mui/icons-material/FullscreenExit';
 import { profile } from '../data/profile';
 import { GhanaMap, MapLegend } from '../components';
 
-// Google Drive file IDs extracted from URLs
-const VIDEO_ID = '1s7-6Mqedo3rXyauFVzfuRYq1A6owtTZw';
+// YouTube video ID for intro video
+const YOUTUBE_VIDEO_ID = '45yFu8G4Kt0';
+// Google Drive file ID for CV
 const CV_ID = '1dI1eNxe2lx06e8a1blNcVVzMbEvQF2Hf';
 
 const containerVariants = {
@@ -44,15 +47,19 @@ export function Hero() {
   const [cvOpen, setCvOpen] = useState(false);
   const [videoLoading, setVideoLoading] = useState(true);
   const [cvLoading, setCvLoading] = useState(true);
+  const [videoExpanded, setVideoExpanded] = useState(false);
+  const [cvExpanded, setCvExpanded] = useState(false);
 
   const handleVideoOpen = () => {
     setVideoLoading(true);
     setVideoOpen(true);
+    setVideoExpanded(false);
   };
 
   const handleCvOpen = () => {
     setCvLoading(true);
     setCvOpen(true);
+    setCvExpanded(false);
   };
 
   return (
@@ -147,6 +154,7 @@ export function Hero() {
                   mb: 4,
                   lineHeight: 1.7,
                   fontSize: '1.05rem',
+                  textAlign: 'justify',
                 }}
               >
                 Building fintech platforms and IoT systems while teaching the next generation of engineers. Based in {profile.location}.
@@ -383,15 +391,19 @@ export function Hero() {
               exit={{ opacity: 0 }}
               sx={{
                 position: 'absolute',
-                top: '50%',
-                left: '50%',
-                transform: 'translate(-50%, -50%)',
-                width: { xs: '95%', sm: '90%', md: '80%' },
-                maxWidth: 900,
+                top: videoExpanded ? '1%' : '50%',
+                left: videoExpanded ? '1%' : '50%',
+                transform: videoExpanded ? 'none' : 'translate(-50%, -50%)',
+                width: videoExpanded ? '98%' : { xs: '95%', sm: '90%', md: '80%' },
+                maxWidth: videoExpanded ? '100%' : 900,
+                height: videoExpanded ? '98%' : 'auto',
                 bgcolor: 'background.paper',
-                borderRadius: 3,
+                borderRadius: videoExpanded ? 2 : 3,
                 boxShadow: 24,
                 overflow: 'hidden',
+                display: 'flex',
+                flexDirection: 'column',
+                transition: 'all 0.3s ease',
               }}
             >
               {/* Header */}
@@ -404,26 +416,40 @@ export function Hero() {
                   py: 2,
                   borderBottom: '1px solid',
                   borderColor: 'divider',
+                  flexShrink: 0,
                 }}
               >
                 <Typography sx={{ fontWeight: 600 }}>Introduction Video</Typography>
-                <Stack direction="row" spacing={1}>
-                  <IconButton
-                    size="small"
-                    href={`https://drive.google.com/file/d/${VIDEO_ID}/view`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    sx={{ color: 'text.secondary' }}
-                  >
-                    <OpenInNewIcon fontSize="small" />
-                  </IconButton>
-                  <IconButton
-                    size="small"
-                    onClick={() => setVideoOpen(false)}
-                    sx={{ color: 'text.secondary' }}
-                  >
-                    <CloseIcon fontSize="small" />
-                  </IconButton>
+                <Stack direction="row" spacing={0.5}>
+                  <Tooltip title="Open in YouTube" arrow>
+                    <IconButton
+                      size="small"
+                      href={`https://youtu.be/${YOUTUBE_VIDEO_ID}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      sx={{ color: 'text.secondary' }}
+                    >
+                      <OpenInNewIcon fontSize="small" />
+                    </IconButton>
+                  </Tooltip>
+                  <Tooltip title={videoExpanded ? 'Exit fullscreen' : 'Fullscreen'} arrow>
+                    <IconButton
+                      size="small"
+                      onClick={() => setVideoExpanded(!videoExpanded)}
+                      sx={{ color: 'text.secondary' }}
+                    >
+                      {videoExpanded ? <FullscreenExitIcon fontSize="small" /> : <FullscreenIcon fontSize="small" />}
+                    </IconButton>
+                  </Tooltip>
+                  <Tooltip title="Close" arrow>
+                    <IconButton
+                      size="small"
+                      onClick={() => setVideoOpen(false)}
+                      sx={{ color: 'text.secondary' }}
+                    >
+                      <CloseIcon fontSize="small" />
+                    </IconButton>
+                  </Tooltip>
                 </Stack>
               </Box>
 
@@ -431,7 +457,8 @@ export function Hero() {
               <Box
                 sx={{
                   position: 'relative',
-                  paddingTop: '56.25%', // 16:9 aspect ratio
+                  flex: videoExpanded ? 1 : 'none',
+                  paddingTop: videoExpanded ? 0 : '56.25%', // 16:9 aspect ratio when not expanded
                   bgcolor: '#000',
                 }}
               >
@@ -487,7 +514,7 @@ export function Hero() {
                   </Box>
                 )}
                 <iframe
-                  src={`https://drive.google.com/file/d/${VIDEO_ID}/preview`}
+                  src={`https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?rel=0&modestbranding=1`}
                   style={{
                     position: 'absolute',
                     top: 0,
@@ -524,18 +551,19 @@ export function Hero() {
               exit={{ opacity: 0 }}
               sx={{
                 position: 'absolute',
-                top: '50%',
-                left: '50%',
-                transform: 'translate(-50%, -50%)',
-                width: { xs: '95%', sm: '90%', md: '80%' },
-                maxWidth: 900,
-                height: { xs: '90vh', md: '85vh' },
+                top: cvExpanded ? '1%' : '50%',
+                left: cvExpanded ? '1%' : '50%',
+                transform: cvExpanded ? 'none' : 'translate(-50%, -50%)',
+                width: cvExpanded ? '98%' : { xs: '95%', sm: '90%', md: '80%' },
+                maxWidth: cvExpanded ? '100%' : 900,
+                height: cvExpanded ? '98%' : { xs: '90vh', md: '85vh' },
                 bgcolor: 'background.paper',
-                borderRadius: 3,
+                borderRadius: cvExpanded ? 2 : 3,
                 boxShadow: 24,
                 overflow: 'hidden',
                 display: 'flex',
                 flexDirection: 'column',
+                transition: 'all 0.3s ease',
               }}
             >
               {/* Header */}
@@ -552,7 +580,7 @@ export function Hero() {
                 }}
               >
                 <Typography sx={{ fontWeight: 600 }}>Curriculum Vitae</Typography>
-                <Stack direction="row" spacing={1}>
+                <Stack direction="row" spacing={0.5}>
                   <Button
                     size="small"
                     variant="outlined"
@@ -571,22 +599,35 @@ export function Hero() {
                   >
                     Download PDF
                   </Button>
-                  <IconButton
-                    size="small"
-                    href={`https://docs.google.com/document/d/${CV_ID}/view`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    sx={{ color: 'text.secondary' }}
-                  >
-                    <OpenInNewIcon fontSize="small" />
-                  </IconButton>
-                  <IconButton
-                    size="small"
-                    onClick={() => setCvOpen(false)}
-                    sx={{ color: 'text.secondary' }}
-                  >
-                    <CloseIcon fontSize="small" />
-                  </IconButton>
+                  <Tooltip title="Open in Google Docs" arrow>
+                    <IconButton
+                      size="small"
+                      href={`https://docs.google.com/document/d/${CV_ID}/view`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      sx={{ color: 'text.secondary' }}
+                    >
+                      <OpenInNewIcon fontSize="small" />
+                    </IconButton>
+                  </Tooltip>
+                  <Tooltip title={cvExpanded ? 'Exit fullscreen' : 'Fullscreen'} arrow>
+                    <IconButton
+                      size="small"
+                      onClick={() => setCvExpanded(!cvExpanded)}
+                      sx={{ color: 'text.secondary' }}
+                    >
+                      {cvExpanded ? <FullscreenExitIcon fontSize="small" /> : <FullscreenIcon fontSize="small" />}
+                    </IconButton>
+                  </Tooltip>
+                  <Tooltip title="Close" arrow>
+                    <IconButton
+                      size="small"
+                      onClick={() => setCvOpen(false)}
+                      sx={{ color: 'text.secondary' }}
+                    >
+                      <CloseIcon fontSize="small" />
+                    </IconButton>
+                  </Tooltip>
                 </Stack>
               </Box>
 

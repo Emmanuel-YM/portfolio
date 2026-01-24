@@ -38,11 +38,36 @@ export function Projects() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               <Box sx={{ maxWidth: 600 }}>
+                {/* Role with company links */}
                 <Typography
                   variant="caption"
                   sx={{ color: 'text.hint', display: 'block', mb: 0.5 }}
                 >
-                  {project.role}
+                  {project.role?.split('@')[0]}
+                  {project.role?.includes('@') && ' @ '}
+                  {project.links && project.links.length > 0 ? (
+                    project.links.map((link, i) => (
+                      <span key={link.label}>
+                        <Link
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          sx={{
+                            color: 'text.hint',
+                            textDecoration: 'none',
+                            '&:hover': {
+                              color: '#006B3F',
+                            },
+                          }}
+                        >
+                          {link.label}
+                        </Link>
+                        {i < project.links.length - 1 && ' & '}
+                      </span>
+                    ))
+                  ) : (
+                    project.role?.split('@')[1]
+                  )}
                 </Typography>
                 <Typography
                   variant="h6"
@@ -76,7 +101,7 @@ export function Projects() {
                 </Typography>
                 <Typography
                   variant="body2"
-                  sx={{ color: 'text.secondary', lineHeight: 1.7, mb: 1.5 }}
+                  sx={{ color: 'text.secondary', lineHeight: 1.7, mb: 1.5, textAlign: 'justify' }}
                 >
                   {project.description}
                 </Typography>

@@ -62,7 +62,7 @@ export function Skills() {
                   <Typography variant="h5" sx={{ fontWeight: 600, mb: 0.5 }}>
                     {category.title}
                   </Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" color="text.secondary" sx={{ textAlign: 'justify' }}>
                     {category.description}
                   </Typography>
                 </Box>
