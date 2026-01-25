@@ -140,7 +140,7 @@ export function TimelineItem({ experience, index, isLast }: TimelineItemProps) {
         {isMobile && (
           <Box
             sx={{
-              width: 24,
+              width: 16,
               flexShrink: 0,
               position: 'relative',
             }}
@@ -150,8 +150,8 @@ export function TimelineItem({ experience, index, isLast }: TimelineItemProps) {
                 position: 'absolute',
                 left: 0,
                 top: 6,
-                width: 10,
-                height: 10,
+                width: 8,
+                height: 8,
                 borderRadius: '50%',
                 bgcolor: 'primary.main',
               }}
@@ -160,8 +160,8 @@ export function TimelineItem({ experience, index, isLast }: TimelineItemProps) {
               <Box
                 sx={{
                   position: 'absolute',
-                  left: 4,
-                  top: 20,
+                  left: 3,
+                  top: 18,
                   bottom: 0,
                   width: 2,
                   bgcolor: 'grey.200',
@@ -172,7 +172,7 @@ export function TimelineItem({ experience, index, isLast }: TimelineItemProps) {
         )}
 
         {/* Content */}
-        <Box sx={{ flexGrow: 1, pl: isMobile ? 2 : 4 }}>
+        <Box sx={{ flexGrow: 1, pl: isMobile ? 1.5 : 4 }}>
           {/* Mobile date */}
           {isMobile && (
             <Typography
@@ -247,10 +247,10 @@ export function TimelineItem({ experience, index, isLast }: TimelineItemProps) {
                       <Box
                         sx={{
                           position: 'absolute',
-                          left: isMobile ? -19 : -35,
+                          left: isMobile ? -14 : -35,
                           top: 6,
-                          width: 8,
-                          height: 8,
+                          width: 6,
+                          height: 6,
                           borderRadius: '50%',
                           bgcolor: 'grey.300',
                           zIndex: 1,
@@ -321,7 +321,12 @@ export function TimelineItem({ experience, index, isLast }: TimelineItemProps) {
                 </Typography>
               </Stack>
 
-              <Stack direction="row" alignItems="center" gap={1} sx={{ mb: 2 }}>
+              <Stack
+                direction={{ xs: 'column', sm: 'row' }}
+                alignItems={{ xs: 'flex-start', sm: 'center' }}
+                gap={1}
+                sx={{ mb: 2 }}
+              >
                 {experience.website ? (
                   <Link
                     href={experience.website}

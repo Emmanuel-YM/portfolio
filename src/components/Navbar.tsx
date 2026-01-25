@@ -71,12 +71,15 @@ export function Navbar() {
         animate={{ y: 0 }}
         transition={{ duration: 0.5, ease: 'easeOut' }}
         position="fixed"
+        elevation={0}
         sx={{
           bgcolor: trigger ? 'rgba(255, 255, 255, 0.95)' : 'transparent',
           backdropFilter: trigger ? 'blur(10px)' : 'none',
           borderBottom: trigger ? '1px solid' : 'none',
           borderColor: 'divider',
           transition: 'all 0.3s ease',
+          boxShadow: 'none',
+          zIndex: 1200,
         }}
       >
         <Container maxWidth="lg">
@@ -171,10 +174,20 @@ export function Navbar() {
                 aria-label="open navigation menu"
                 onClick={handleDrawerToggle}
                 sx={{
-                  color: trigger ? 'text.primary' : 'text.primary',
+                  color: '#1A1A1A',
+                  bgcolor: 'rgba(255, 255, 255, 0.95)',
+                  backdropFilter: 'blur(8px)',
+                  borderRadius: 2,
+                  p: 1,
+                  boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+                  border: '1px solid rgba(0,0,0,0.08)',
+                  '&:hover': {
+                    bgcolor: 'white',
+                    boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                  },
                 }}
               >
-                <MenuIcon />
+                <MenuIcon sx={{ fontSize: 24 }} />
               </IconButton>
             )}
           </Box>
