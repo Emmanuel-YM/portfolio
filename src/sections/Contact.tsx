@@ -77,8 +77,8 @@ const socialLinks = [
   },
 ];
 
-// Web3Forms access key
-const WEB3FORMS_ACCESS_KEY = '90967764-2199-4300-a066-0b12d277279f';
+// Web3Forms access key from environment variable
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
 // Theme color - using gold from Ghana flag
 const PRIMARY_COLOR = '#D4A843';
