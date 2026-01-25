@@ -30,7 +30,7 @@ export function Education() {
       id="education"
       title="Education"
       subtitle="Foundation in electrical engineering and computer science"
-      accentColor="gold"
+      accentColor="cocoa"
     >
       {/* Timeline container */}
       <Box

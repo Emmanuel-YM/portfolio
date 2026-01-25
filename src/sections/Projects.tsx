@@ -11,14 +11,14 @@ export function Projects() {
       title="Projects & Research"
       subtitle="From fintech platforms to IoT systems and applied AI research"
       background="subtle"
-      accentColor="green"
+      accentColor="blue"
     >
       {/* Featured Work - Simple list format */}
       <Box sx={{ mb: 6 }}>
         <Typography
           variant="overline"
           sx={{
-            color: '#006B3F',
+            color: '#1E90FF',
             fontWeight: 600,
             display: 'block',
             mb: 3,
@@ -42,13 +42,13 @@ export function Projects() {
                 <Typography
                   variant="caption"
                   sx={{
-                    color: '#006B3F',
+                    color: '#1E90FF',
                     fontWeight: 600,
                     display: 'inline-block',
                     mb: 0.75,
                     px: 1.5,
                     py: 0.5,
-                    bgcolor: 'rgba(0, 107, 63, 0.08)',
+                    bgcolor: 'rgba(30, 144, 255, 0.08)',
                     borderRadius: 1,
                     fontSize: '0.7rem',
                     letterSpacing: 0.5,
@@ -74,7 +74,7 @@ export function Projects() {
                             color: 'text.hint',
                             textDecoration: 'none',
                             '&:hover': {
-                              color: '#006B3F',
+                              color: '#1E90FF',
                             },
                           }}
                         >
@@ -93,7 +93,7 @@ export function Projects() {
                   sx={{
                     fontWeight: 600,
                     mb: 1,
-                    '&:hover': { color: '#006B3F' },
+                    '&:hover': { color: '#1E90FF' },
                     transition: 'color 0.2s',
                   }}
                 >
@@ -128,7 +128,7 @@ export function Projects() {
                     <Typography
                       key={tag}
                       variant="caption"
-                      sx={{ color: '#006B3F', fontWeight: 500 }}
+                      sx={{ color: '#1E90FF', fontWeight: 500 }}
                     >
                       {tag}
                     </Typography>
@@ -192,7 +192,7 @@ export function Projects() {
                   sx={{
                     fontWeight: 600,
                     mb: 0.5,
-                    '&:hover': { color: '#006B3F' },
+                    '&:hover': { color: '#1E90FF' },
                     transition: 'color 0.2s',
                   }}
                 >

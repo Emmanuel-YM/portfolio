@@ -141,7 +141,7 @@ export function Contact() {
       id="contact"
       title="Let's Connect"
       subtitle="Have an exciting project or opportunity? I'd love to hear from you."
-      accentColor="gold"
+      accentColor="green"
     >
       <Box
         sx={{

@@ -141,7 +141,7 @@ export function Hero() {
                   mb: 3,
                 }}
               >
-                Software Engineer & Educator
+                Software Engineer
               </Typography>
             </motion.div>
 

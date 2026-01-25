@@ -290,7 +290,7 @@ export function Skills() {
       id="skills"
       title="Skills"
       subtitle="Technologies and tools I use to bring ideas to life"
-      accentColor="red"
+      accentColor="black"
     >
       {/* Desktop grid layout */}
       <Box

@@ -3,12 +3,14 @@ import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { ReactNode } from 'react';
 
-// Ghana flag colors
+// Ghana flag colors + map colors
 const ghanaColors = {
   red: '#CE1126',
   gold: '#FCD116',
   green: '#006B3F',
   black: '#1A1A1A',
+  blue: '#1E90FF',    // Lake Volta blue
+  cocoa: '#D2691E',   // Cocoa brown - Ghana's heritage
 };
 
 interface SectionProps {
@@ -20,7 +22,7 @@ interface SectionProps {
   maxWidth?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   sx?: SxProps<Theme>;
   titleAlign?: 'left' | 'center';
-  accentColor?: 'red' | 'gold' | 'green';
+  accentColor?: 'red' | 'gold' | 'green' | 'black' | 'blue' | 'cocoa';
 }
 
 const sectionVariants = {
