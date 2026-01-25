@@ -93,7 +93,7 @@ export const profile: Profile = {
       company: "hiveonline Aps Ltd",
       website: "https://www.hivenetwork.online/",
       role: "Software Engineer",
-      dates: "May 2022 – Present",
+      dates: "May 2022 – Dec 2025",
       location: "Copenhagen, Denmark (Remote)",
       bullets: [
         "Spearheading the complete software development lifecycle, including architecture design, coding, testing, and debugging, achieving a 20% reduction in development time through optimized processes",
@@ -232,7 +232,7 @@ export const profile: Profile = {
 export const featuredProducts: ProjectItem[] = [
   {
     name: "MyCoop Platform",
-    dates: "2022 – Present",
+    dates: "May 2022 – Dec 2025",
     role: "Core Product @ hiveonline",
     links: [{ label: "hiveonline", url: "https://www.hivenetwork.online/" }],
     demoUrl: "https://mycoop.online",
@@ -248,7 +248,7 @@ export const featuredProducts: ProjectItem[] = [
   },
   {
     name: "VSLA Digital Platform",
-    dates: "2022 – Present",
+    dates: "May 2022 – Dec 2025",
     role: "Core Product @ hiveonline",
     links: [{ label: "hiveonline", url: "https://www.hivenetwork.online/" }],
     demoUrl: "https://vsla.online",
@@ -263,7 +263,7 @@ export const featuredProducts: ProjectItem[] = [
   },
   {
     name: "Voucher Merchant App",
-    dates: "2023 – Present",
+    dates: "May 2022 – Dec 2025",
     role: "Core Product @ hiveonline",
     links: [{ label: "hiveonline", url: "https://www.hivenetwork.online/" }],
     demoUrl: "https://voucher-agent.mycoop.online/login",

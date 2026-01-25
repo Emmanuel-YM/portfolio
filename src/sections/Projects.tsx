@@ -38,6 +38,24 @@ export function Projects() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               <Box sx={{ maxWidth: 600 }}>
+                {/* Timeline date badge */}
+                <Typography
+                  variant="caption"
+                  sx={{
+                    color: '#006B3F',
+                    fontWeight: 600,
+                    display: 'inline-block',
+                    mb: 0.75,
+                    px: 1.5,
+                    py: 0.5,
+                    bgcolor: 'rgba(0, 107, 63, 0.08)',
+                    borderRadius: 1,
+                    fontSize: '0.7rem',
+                    letterSpacing: 0.5,
+                  }}
+                >
+                  {project.dates}
+                </Typography>
                 {/* Role with company links */}
                 <Typography
                   variant="caption"
@@ -150,22 +168,36 @@ export function Projects() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               <Box sx={{ maxWidth: 600 }}>
-                <Stack direction="row" justifyContent="space-between" alignItems="flex-start" sx={{ mb: 0.5 }}>
-                  <Typography
-                    variant="subtitle1"
-                    component="h3"
-                    sx={{
-                      fontWeight: 600,
-                      '&:hover': { color: '#006B3F' },
-                      transition: 'color 0.2s',
-                    }}
-                  >
-                    {project.name}
-                  </Typography>
-                  <Typography variant="caption" sx={{ color: 'text.hint', whiteSpace: 'nowrap', ml: 2 }}>
-                    {project.dates}
-                  </Typography>
-                </Stack>
+                {/* Timeline date badge */}
+                <Typography
+                  variant="caption"
+                  sx={{
+                    color: 'text.secondary',
+                    fontWeight: 600,
+                    display: 'inline-block',
+                    mb: 0.75,
+                    px: 1.5,
+                    py: 0.5,
+                    bgcolor: 'grey.100',
+                    borderRadius: 1,
+                    fontSize: '0.7rem',
+                    letterSpacing: 0.5,
+                  }}
+                >
+                  {project.dates}
+                </Typography>
+                <Typography
+                  variant="subtitle1"
+                  component="h3"
+                  sx={{
+                    fontWeight: 600,
+                    mb: 0.5,
+                    '&:hover': { color: '#006B3F' },
+                    transition: 'color 0.2s',
+                  }}
+                >
+                  {project.name}
+                </Typography>
                 <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1 }}>
                   {project.role}
                 </Typography>
