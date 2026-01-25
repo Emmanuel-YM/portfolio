@@ -234,7 +234,7 @@ export function TimelineItem({ experience, index, isLast }: TimelineItemProps) {
 
               {/* Sub-roles list */}
               <Box sx={{ position: 'relative' }}>
-                {experience.subRoles.map((subRole, subIndex) => (
+                {experience.subRoles!.map((subRole, subIndex) => (
                   <Box
                     key={subIndex}
                     sx={{
