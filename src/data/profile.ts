@@ -104,6 +104,19 @@ export const profile: Profile = {
       ]
     },
     {
+      company: "African Leadership University (ALU)",
+      website: "https://www.alueducation.com/",
+      role: "Adjunct Faculty – Bachelor's in Software Engineering (Part-time)",
+      dates: "Jan 2025 – Present",
+      location: "Kigali, Rwanda",
+      bullets: [
+        "Deliver core modules, including React Development, Introduction to Software Engineering, Foundations Project, and Mission Capstone, supporting students in building real-world software projects and high-impact research aligned with ALU's challenge-based learning model",
+        "Strengthen the Full-Stack Web Development specialization by reviewing curriculum, redesigning assessments, and updating module documentation to meet ALU's internal and external quality assurance standards",
+        "Lead experiential learning activities such as hackathons, live coding labs, mock interviews, and peer-learning sessions, improving student engagement and technical proficiency across multiple cohorts",
+        "Supervise Mission Capstone projects, guiding students through literature review, requirements engineering, prototyping, and iterative testing to produce deployment-ready MVPs"
+      ]
+    },
+    {
       company: "Engineering for Change (E4C)",
       website: "https://www.engineeringforchange.org/",
       role: "",
